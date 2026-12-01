@@ -5,6 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script src="config.js"></script>
+<script src="site-core.js"></script>
 <style>
 :root{--bg:#f1f2ef;--surface:#fbfbf9;--ink:#2b211d;--muted:#6a6360;--line:#dcdad4;--accent:#0f6b63;--accent-ink:#fff;--soft:#e2ece9;--okbg:#e1f4e6;--okink:#17692f;--badbg:#fde6e4;--badink:#a11d1d}
 @media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#15181a;--surface:#1d2124;--ink:#eee9e4;--muted:#a39d98;--line:#32383b;--accent:#5fd4c4;--accent-ink:#0b1c19;--soft:#1f2c2b;--okbg:#173a24;--okink:#86e3a6;--badbg:#3f1d1d;--badink:#ff9d9d}}
@@ -94,6 +95,13 @@ summary{cursor:pointer;font-weight:500}
 .crumb{font-size:13px;color:var(--muted);margin:0 0 4px}.crumb:empty{display:none}.tabs[hidden]{display:none}
 @media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr);gap:10px}.side{position:sticky;top:0;z-index:7;display:flex;overflow-x:auto;border-radius:12px;padding:6px;gap:4px}.sbtn{white-space:nowrap;padding:8px 12px}.tabs{top:56px}}
 @media print{.side,.top,.tabs,.crumb,.warnbox,#toast,.noprint{display:none!important}.shell{display:block!important}body{background:#fff}.card{break-inside:avoid;border-color:#bbb}}
+.webgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}.webprev{position:sticky;top:12px;padding:10px}.webprev iframe{width:100%;height:76vh;border:1px solid var(--line);border-radius:12px;background:#fff;display:block}.webprev.mob iframe{width:390px;max-width:100%;margin:0 auto}
+@media(max-width:1100px){.webgrid{grid-template-columns:1fr}.webprev{position:static}.webprev iframe{height:60vh}}
+.wdet{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}.wdet summary{padding:12px 16px;font-weight:700;cursor:pointer}.wbody{padding:4px 16px 16px;display:grid;gap:10px}
+.tplgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.tplcard{text-align:right;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:8px;cursor:pointer;display:grid;gap:3px;align-content:start}.tplcard[aria-pressed=true]{border-color:var(--accent);background:var(--soft)}.tplcard small{color:var(--muted);font-size:12.5px;line-height:1.6}
+.th{height:84px;border-radius:8px;background:var(--surface);border:1px solid var(--line);padding:6px;display:grid;gap:4px;align-content:start;overflow:hidden}.th i,.th b{display:block;border-radius:3px}.th .r{display:flex;gap:5px;align-items:center}
+.pals{display:flex;gap:10px;flex-wrap:wrap}.pal{width:42px;height:42px;border-radius:50%;border:3px solid transparent;cursor:pointer;outline:1px solid var(--line)}.pal[aria-pressed=true]{border-color:var(--ink)}
+.lrow{display:grid;grid-template-columns:1fr auto;gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg)}.lfields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}.lbtn{display:flex;flex-direction:column;gap:4px}.lbtn button{border:1px solid var(--line);background:var(--surface);border-radius:8px;cursor:pointer;width:32px;height:30px;color:var(--ink)}.lbtn .red{color:var(--badink)}
 </style></head><body>
 <form id="login"><h1 style="margin:0">ورود مدیر</h1>
   <label>ایمیل مدیر<input type="email" id="em" required autocomplete="username" dir="ltr"></label>
@@ -213,6 +221,14 @@ summary{cursor:pointer;font-weight:500}
   <div class="bar" style="justify-content:space-between;margin-bottom:10px"><div class="seg" id="loanFilter"></div><button class="btn" id="addLoan">+ وام جدید</button></div>
   <div class="kpis" id="loanKpi"></div>
   <div class="lcards" id="loanList"></div>
+</section>
+
+<section id="t-web" hidden>
+  <div id="warn14" class="warnbox" hidden>جدول محتوای سایت ساخته نشده است. فایل <b>supabase-admin14.sql</b> را در Supabase اجرا کنید.</div>
+  <div class="bar" style="margin-bottom:10px"><button class="btn" id="webSave" type="button">ذخیره و انتشار</button><button class="btn ghost" id="webReset" type="button">بازگردانی پیش‌فرض</button><a class="btn ghost" href="index.html" target="_blank" rel="noopener">باز کردن سایت</a><span id="webState" class="hint" style="margin:0" role="status"></span></div>
+  <p class="hint">هر تغییر همان لحظه در پیش‌نمایش دیده می‌شود، ولی فقط بعد از «ذخیره و انتشار» روی سایت اصلی اعمال می‌شود.</p>
+  <div class="webgrid"><div id="webForm"></div>
+    <div class="card webprev" id="webPrev"><div class="bar" style="margin-bottom:8px"><b>پیش‌نمایش زنده</b><div class="seg" id="webDev"><button type="button" data-d="d" aria-pressed="true">رایانه</button><button type="button" data-d="m" aria-pressed="false">موبایل</button></div></div><iframe id="webFrame" title="پیش‌نمایش سایت" loading="lazy"></iframe></div></div>
 </section>
 
 <section id="t-rpt" hidden>
@@ -1844,8 +1860,9 @@ var GROUPS=[
   {id:'learn',n:'مسیر یادگیری',i:'📚',tabs:['learn']},
   {id:'art',n:'مجله فرادرس',i:'📝',tabs:['art']},
   {id:'ai',n:'هوش مصنوعی',i:'🤖',tabs:['ai']},
+  {id:'web',n:'سایت شخصی',i:'🌐',tabs:['web']},
   {id:'bk',n:'گزارش و پشتیبان‌گیری',i:'🗂️',tabs:['rpt','bak']}];
-var TL={week:'برنامه هفتگی',cal:'برنامه روزانه',rep:'گزارش روزانه',site:'رزرو از سایت',notes:'یادداشت‌ها',stu:'دانش‌آموزان فعال',comm:'ارتباط با فراگیران',abs:'غیبت و کنسلی',stats:'آمار کلاس‌ها',fin:'مالی',loan:'وام و قسط',inv:'سرمایه‌گذاری',learn:'مسیر یادگیری',art:'مجله فرادرس',ai:'هوش مصنوعی',rpt:'گزارش‌ها',bak:'پشتیبان‌گیری'};
+var TL={week:'برنامه هفتگی',cal:'برنامه روزانه',rep:'گزارش روزانه',site:'رزرو از سایت',notes:'یادداشت‌ها',stu:'دانش‌آموزان فعال',comm:'ارتباط با فراگیران',abs:'غیبت و کنسلی',stats:'آمار کلاس‌ها',fin:'مالی',loan:'وام و قسط',inv:'سرمایه‌گذاری',learn:'مسیر یادگیری',art:'مجله فرادرس',ai:'هوش مصنوعی',rpt:'گزارش‌ها',bak:'پشتیبان‌گیری',web:'ویرایش سایت'};
 function groupOf(t){return GROUPS.filter(function(g){return g.tabs.indexOf(t)>-1})[0]||GROUPS[0]}
 function renderNav(t){var g=groupOf(t);try{localStorage.setItem('grp-'+g.id,t)}catch(e){}
   $('side').innerHTML=GROUPS.map(function(x){return '<button type="button" class="sbtn" data-g="'+x.id+'" aria-current="'+(x===g)+'"><span class="ico" aria-hidden="true">'+x.i+'</span><span>'+x.n+'</span></button>'}).join('');
@@ -1951,11 +1968,102 @@ $('bkRestore').onclick=async function(){if(!bkData)return;var sel=Array.from(doc
   $('bkRes').innerHTML='✅ '+FD(done)+' جدول بازگردانی شد'+(errs.length?' — ❌ ناموفق: '+errs.map(esc).join('، ')+' (اگر پیام مربوط به ستون id بود، فایل supabase-admin13.sql را اجرا کنید)':'')+(fix?'':' — توجه: تابع هماهنگ‌سازی شناسه‌ها پیدا نشد (supabase-admin13.sql)؛ تا اجرای آن، ثبت ردیف جدید در بعضی جدول‌ها ممکن است خطا بدهد.');
   $('bkRestore').disabled=false;loadCore();loadBak()};
 
+/* ========== سایت شخصی: ویرایش صفحه اول ========== */
+var web=null,webPhoto='',webDirty=false,webPhotoDirty=false,webT=null,WPRESET=[['about','درباره من'],['path','مسیر کاری'],['courses','دوره‌ها و نوشته‌ها'],['services','خدمات'],['book','رزرو کلاس'],['top','بالای صفحه'],['custom','آدرس دلخواه…']];
+var WLISTS={menu:{el:'wMenu',blank:{label:'بخش جدید',target:'about',show:true},f:[['label','عنوان در فهرست','t'],['target','مقصد','target'],['show','نمایش داده شود','c'],['cta','دکمه برجسته','c']]},
+  courses:{el:'wCourses',blank:{title:'',url:'https://',desc:'',kind:'دوره'},f:[['title','عنوان','t'],['url','آدرس (لینک)','t'],['desc','توضیح کوتاه (اختیاری)','t'],['kind','نوع','s',['دوره','مقاله','پادکست','کتاب','پروژه','سایر']]]},
+  timeline:{el:'wTl',blank:{when:'',title:'',text:''},f:[['when','زمان','t'],['title','عنوان','t'],['text','توضیح','a']]},
+  services:{el:'wSv',blank:{title:'',text:''},f:[['title','عنوان','t'],['text','توضیح','a']]},
+  stats:{el:'wSt',blank:{n:'',l:''},f:[['n','عدد یا عبارت','t'],['l','برچسب','t']]}};
+function wget(p){return p.split('.').reduce(function(a,k){return a==null?a:a[k]},web)}
+function wset(p,v){var ks=p.split('.'),l=ks.pop(),t=ks.reduce(function(a,k){return a[k]},web);t[l]=v}
+function wfield(l,t,p,x){return '<label>'+l+(x==='a'?'<textarea data-w="'+p+'"></textarea>':'<input data-w="'+p+'"'+(x==='ltr'?' dir="ltr" style="text-align:right"':'')+'>')+'</label>'}
+function wlines(l,p){return '<label>'+l+'<textarea data-w="'+p+'" data-lines="1" style="min-height:110px"></textarea></label>'}
+function wdet(t,open,b){return '<details class="wdet"'+(open?' open':'')+'><summary>'+t+'</summary><div class="wbody">'+b+'</div></details>'}
+function webFormHTML(){return [
+  wdet('🎨 طرح و ظاهر صفحه',true,'<p class="hint" style="margin:0 0 6px">یکی از چهار طرح را انتخاب کنید:</p><div class="tplgrid" id="wTpl"></div><p class="hint" style="margin:12px 0 6px">رنگ‌بندی</p><div class="pals" id="wPal"></div><div class="bar" style="margin-top:8px"><label class="clr"><input type="color" id="wAccent" value="#0f6b63"><span>رنگ دلخواه</span></label><button class="mini" id="wAccentReset" type="button">حذف رنگ دلخواه</button></div><p class="hint" style="margin:12px 0 6px">حالت نمایش</p><div class="seg" id="wMode"></div>'),
+  wdet('✍️ اطلاعات اصلی',false,wfield('نام','t','name')+wfield('عنوان زیر نام (شغل‌ها)','t','title')+wfield('جمله اصلی بالای صفحه','a','headline')+wfield('متن معرفی کوتاه','a','lead')+wfield('متن دکمه اول (رزرو)','t','cta1')+wfield('متن دکمه دوم','t','cta2')),
+  wdet('🖼️ تصویر اصلی',false,'<div class="bar"><img id="wPhotoImg" alt="" style="width:110px;height:110px;border-radius:50%;object-fit:cover;object-position:50% 15%;border:3px solid var(--accent)"><div style="display:grid;gap:8px"><input type="file" id="wPhotoFile" accept="image/*"><button class="mini" id="wPhotoReset" type="button" style="justify-self:start">بازگشت به عکس پیش‌فرض</button><span id="wPhotoMsg" class="hint" style="margin:0"></span></div></div>'),
+  wdet('👤 درباره من و مهارت‌ها',false,wfield('متن درباره من (هر خط یک پاراگراف)','a','about')+wlines('مهارت‌ها (هر خط یک مورد)','skills')),
+  wdet('☰ فهرست صفحه (منو)',false,'<div id="wMenu"></div>'),
+  wdet('📚 دوره‌ها و نوشته‌ها',false,'<div id="wCourses"></div>'),
+  wdet('🧭 مسیر کاری',false,'<div id="wTl"></div>'),
+  wdet('🛠️ خدمات',false,'<div id="wSv"></div>'),
+  wdet('🔢 آمار بالای صفحه',false,'<div id="wSt"></div>'),
+  wdet('📅 بخش رزرو کلاس',false,wfield('عنوان','t','book.title')+wfield('توضیح زیر عنوان','a','book.sub')+wlines('موارد (هر خط یک مورد)','book.points')+wfield('یادداشت پایین','t','book.note')),
+  wdet('📞 تماس و پیوندها',false,wfield('ایمیل','t','contact.email','ltr')+wfield('آی‌دی تلگرام (بدون @)','t','contact.telegram','ltr')+wfield('آدرس صفحه فرادرس','t','contact.faradars','ltr')+wfield('آدرس اینستاگرام','t','contact.instagram','ltr')+wfield('آدرس لینکدین','t','contact.linkedin','ltr')),
+  wdet('👁️ نمایش بخش‌ها',false,[['stats','آمار بالای صفحه'],['about','درباره من'],['path','مسیر کاری'],['courses','دوره‌ها و نوشته‌ها'],['services','خدمات'],['book','رزرو کلاس']].map(function(x){return '<label class="chk"><input type="checkbox" data-wb="sections.'+x[0]+'"> '+x[1]+'</label>'}).join(''))].join('')}
+function tplThumb(id){var a='background:var(--accent)',l='background:var(--line)';
+  var T={classic:'<i style="height:6px;'+l+'"></i><div class="r"><div style="flex:1;display:grid;gap:4px"><i style="height:8px;'+a+'"></i><i style="height:5px;'+l+'"></i></div><b style="width:30px;height:38px;border-radius:15px 15px 3px 3px;'+a+'"></b></div><div class="r"><i style="flex:1;height:14px;'+l+'"></i><i style="flex:1;height:14px;'+l+'"></i><i style="flex:1;height:14px;'+l+'"></i></div>',
+  modern:'<div style="height:34px;border-radius:5px;background:linear-gradient(135deg,#0b0f19,var(--accent));display:flex;align-items:center;justify-content:center"><b style="width:20px;height:20px;border-radius:50%;background:#fff"></b></div><div class="r"><i style="flex:1;height:16px;border-radius:5px;'+l+'"></i><i style="flex:1;height:16px;border-radius:5px;'+l+'"></i></div>',
+  side:'<div class="r" style="flex:1"><div style="flex:1;display:grid;gap:4px;align-content:start;padding-top:4px"><i style="height:7px;'+a+'"></i><i style="height:5px;'+l+'"></i><i style="height:5px;'+l+'"></i><i style="height:5px;'+l+'"></i></div><div style="width:34px;border-radius:4px;background:var(--soft);display:grid;place-items:start center;padding-top:5px"><b style="width:14px;height:14px;border-radius:50%;'+a+'"></b></div></div>',
+  minimal:'<div style="display:grid;justify-items:center;gap:4px;padding-top:2px"><b style="width:16px;height:16px;border-radius:50%;'+a+'"></b><i style="width:60%;height:7px;'+a+'"></i><i style="width:80%;height:4px;'+l+'"></i><i style="width:80%;height:4px;'+l+'"></i><i style="width:80%;height:4px;'+l+'"></i></div>'};
+  return '<div class="th">'+T[id]+'</div>'}
+function drawWebDesign(){
+  $('wTpl').innerHTML=SITE_TEMPLATES.map(function(t){return '<button type="button" class="tplcard" data-tpl="'+t.id+'" aria-pressed="'+(web.template===t.id)+'">'+tplThumb(t.id)+'<b>'+t.n+'</b><small>'+t.d+'</small></button>'}).join('');
+  $('wPal').innerHTML=SITE_PALETTES.map(function(p){return '<button type="button" class="pal" data-pal="'+p.id+'" aria-pressed="'+(web.palette===p.id&&!web.accent)+'" title="'+p.n+'" aria-label="'+p.n+'" style="background:linear-gradient(135deg,'+p.a+' 50%,'+p.ad+' 50%)"></button>'}).join('');
+  $('wMode').innerHTML=[['auto','خودکار (مطابق دستگاه)'],['light','روشن'],['dark','تیره']].map(function(m){return '<button type="button" data-mode="'+m[0]+'" aria-pressed="'+(web.mode===m[0])+'">'+m[1]+'</button>'}).join('');
+  if(web.accent)$('wAccent').value=web.accent}
+function wfieldHTML(k,i,it,fd){var f=fd[0],l=fd[1],t=fd[2],v=it[f];
+  if(t==='c')return '<label class="chk"><input type="checkbox" data-f="'+f+'"'+(v===false||!v?'':' checked')+(f==='show'&&v===undefined?' checked':'')+'> '+l+'</label>';
+  if(t==='a')return '<label>'+l+'<textarea data-f="'+f+'">'+esc(v||'')+'</textarea></label>';
+  if(t==='s')return '<label>'+l+'<select data-f="'+f+'">'+fd[3].map(function(o){return '<option'+(o===v?' selected':'')+'>'+o+'</option>'}).join('')+'</select></label>';
+  if(t==='target'){var pre=WPRESET.some(function(x){return x[0]===v&&x[0]!=='custom'});return '<label>'+l+'<select data-f="tsel">'+WPRESET.map(function(x){return '<option value="'+x[0]+'"'+((pre?x[0]===v:x[0]==='custom')?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select><input data-f="turl" dir="ltr" style="text-align:right;margin-top:4px" value="'+esc(pre?'':v)+'" placeholder="https://…"'+(pre?' hidden':'')+'></label>'}
+  return '<label>'+l+'<input data-f="'+f+'" value="'+esc(v||'')+'"></label>'}
+function drawWList(k){var L=WLISTS[k],arr=web[k]||[];
+  $(L.el).innerHTML=arr.map(function(it,i){return '<div class="lrow" data-k="'+k+'" data-i="'+i+'"><div class="lfields">'+L.f.map(function(fd){return wfieldHTML(k,i,it,fd)}).join('')+'</div><div class="lbtn"><button type="button" data-a="up" aria-label="بالا">▲</button><button type="button" data-a="dn" aria-label="پایین">▼</button><button type="button" data-a="rm" aria-label="حذف" class="red">✕</button></div></div>'}).join('')+'<button class="btn ghost" type="button" data-a="add" data-k="'+k+'">+ افزودن</button>'}
+function fillWeb(){document.querySelectorAll('#webForm [data-w]').forEach(function(e){var v=wget(e.dataset.w);e.value=e.dataset.lines?(v||[]).join('\n'):(v==null?'':v)});
+  document.querySelectorAll('#webForm [data-wb]').forEach(function(e){e.checked=!!wget(e.dataset.wb)});drawWebDesign();Object.keys(WLISTS).forEach(drawWList);
+  $('wPhotoImg').src=webPhoto||'photo.jpg'}
+function buildWeb(){if(!$('webForm').dataset.built){$('webForm').innerHTML=webFormHTML();$('webForm').dataset.built='1'}fillWeb()}
+function webChanged(){webDirty=true;$('webState').textContent='تغییرات ذخیره‌نشده';webPush()}
+function webPush(){clearTimeout(webT);webT=setTimeout(function(){var f=$('webFrame');if(f&&f.contentWindow&&web)f.contentWindow.postMessage({type:'site-preview',content:web,photo:webPhoto},location.origin)},180)}
+window.addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.type==='site-ready')webPush()});
+async function loadWeb(){
+  try{var r=await rest('site_content?select=key,value&key=in.(home,home_photo)');web=siteMerge(SITE_DEFAULT,(r.filter(function(x){return x.key==='home'})[0]||{}).value||{});webPhoto=(((r.filter(function(x){return x.key==='home_photo'})[0]||{}).value)||{}).img||'';$('warn14').hidden=true}
+  catch(e){if(!web)web=siteMerge(SITE_DEFAULT,{});if(e.message!=='auth')$('warn14').hidden=false}
+  webDirty=false;webPhotoDirty=false;$('webState').textContent='';buildWeb();if(!$('webFrame').getAttribute('src'))$('webFrame').setAttribute('src','index.html?preview=1');webPush()}
+$('webForm').addEventListener('input',function(e){var t=e.target;
+  if(t.dataset.w){var v=t.value;if(t.dataset.lines)v=v.split('\n').map(function(x){return x.trim()}).filter(Boolean);wset(t.dataset.w,v);webChanged();return}
+  var row=t.closest('.lrow');if(!row||!t.dataset.f)return;var k=row.dataset.k,i=+row.dataset.i,it=web[k][i],f=t.dataset.f;
+  if(f==='tsel'){var v2=t.value,ti=row.querySelector('[data-f="turl"]');if(v2==='custom'){ti.hidden=false;it.target=ti.value||'https://';ti.focus()}else{ti.hidden=true;it.target=v2}}
+  else if(f==='turl')it.target=t.value;else it[f]=t.type==='checkbox'?t.checked:t.value;webChanged()});
+$('webForm').addEventListener('change',function(e){var t=e.target;
+  if(t.dataset.wb){wset(t.dataset.wb,t.checked);webChanged()}
+  else if(t.id==='wAccent'){web.accent=t.value;drawWebDesign();webChanged()}
+  else if(t.dataset.f==='tsel'||(t.dataset.f&&t.type==='checkbox'))void 0});
+$('webForm').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tpl){var prev=SITE_TEMPLATES.filter(function(x){return x.id===web.template})[0],nx=SITE_TEMPLATES.filter(function(x){return x.id===b.dataset.tpl})[0];
+    if(prev&&web.palette===prev.p&&web.mode===prev.m&&!web.accent){web.palette=nx.p;web.mode=nx.m}web.template=nx.id;drawWebDesign();webChanged();return}
+  if(b.dataset.pal){web.palette=b.dataset.pal;web.accent='';drawWebDesign();webChanged();return}
+  if(b.dataset.mode){web.mode=b.dataset.mode;drawWebDesign();webChanged();return}
+  if(b.id==='wAccentReset'){web.accent='';drawWebDesign();webChanged();return}
+  if(b.id==='wPhotoReset'){webPhoto='';webPhotoDirty='reset';$('wPhotoImg').src='photo.jpg';webChanged();return}
+  var a=b.dataset.a;if(!a)return;
+  if(a==='add'){var L=WLISTS[b.dataset.k];web[b.dataset.k].push(JSON.parse(JSON.stringify(L.blank)));drawWList(b.dataset.k);webChanged();return}
+  var row=b.closest('.lrow');if(!row)return;var k=row.dataset.k,i=+row.dataset.i,arr=web[k];
+  if(a==='rm'){if(!confirm('این مورد حذف شود؟'))return;arr.splice(i,1)}
+  else if(a==='up'&&i>0){var x=arr[i];arr[i]=arr[i-1];arr[i-1]=x}
+  else if(a==='dn'&&i<arr.length-1){var y=arr[i];arr[i]=arr[i+1];arr[i+1]=y}
+  drawWList(k);webChanged()});
+$('webForm').addEventListener('change',function(e){var t=e.target;if(t.id!=='wPhotoFile')return;var f=t.files[0];if(!f)return;
+  if(!/^image\//.test(f.type)){$('wPhotoMsg').textContent='فایل باید تصویر باشد.';return}
+  var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+      webPhoto=c.toDataURL('image/jpeg',.82);webPhotoDirty=true;$('wPhotoImg').src=webPhoto;$('wPhotoMsg').textContent='تصویر آماده است؛ برای انتشار «ذخیره و انتشار» را بزنید.';webChanged()};im.onerror=function(){$('wPhotoMsg').textContent='این تصویر خوانده نشد.'};im.src=fr.result};fr.readAsDataURL(f)});
+$('webSave').onclick=async function(){if(!web)return;$('webSave').disabled=true;
+  try{var now=new Date().toISOString();await rest('site_content',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify([{key:'home',value:web,updated_at:now}].concat(webPhotoDirty===true?[{key:'home_photo',value:{img:webPhoto},updated_at:now}]:[]))});
+    if(webPhotoDirty==='reset')await del('site_content','key=eq.home_photo');
+    webDirty=false;webPhotoDirty=false;$('webState').textContent='ذخیره و منتشر شد ✓';toast('سایت به‌روز شد')}
+  catch(e){toast('ذخیره نشد؛ آیا supabase-admin14.sql اجرا شده است؟',1)}$('webSave').disabled=false};
+$('webReset').onclick=function(){if(!confirm('همه متن‌ها و تنظیمات صفحه به حالت پیش‌فرض برگردد؟ (تا زدن «ذخیره» روی سایت اعمال نمی‌شود)'))return;web=siteMerge(SITE_DEFAULT,{});buildWeb();webChanged()};
+$('webDev').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;document.querySelectorAll('#webDev button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});$('webPrev').classList.toggle('mob',b.dataset.d==='m')});
+window.addEventListener('beforeunload',function(e){if(webDirty){e.preventDefault();e.returnValue=''}});
+
 /* ---------- تب‌ها و شروع ---------- */
 function showTab(t){if(sessionStorage.getItem('tab')==='rep'&&t!=='rep')flushReport();sessionStorage.setItem('tab',t);renderNav(t);
   document.querySelectorAll('#tabs button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)});
-  ['week','cal','rep','stu','comm','abs','stats','fin','loan','inv','learn','art','notes','ai','site','rpt','bak'].forEach(function(x){$('t-'+x).hidden=x!==t});
-  if(t==='stats'){loadEntry();report()}if(t==='site'&&!siteLoaded)loadSite();if(t==='cal')loadCal();if(t==='fin')loadFin();if(t==='inv')loadInv();if(t==='loan')loadLoans();if(t==='rpt')loadRpt();if(t==='bak')loadBak();if(t==='notes')loadNotes();if(t==='ai')fillAiStu();if(t==='comm'){drawComm();loadSmsLog()}if(t==='abs'){abFill();loadAbs()}if(t==='rep')loadReport();if(t==='learn')loadLearn();if(t==='art')loadArticles()}
+  ['week','cal','rep','stu','comm','abs','stats','fin','loan','inv','learn','art','notes','ai','site','rpt','bak','web'].forEach(function(x){$('t-'+x).hidden=x!==t});
+  if(t==='stats'){loadEntry();report()}if(t==='site'&&!siteLoaded)loadSite();if(t==='cal')loadCal();if(t==='fin')loadFin();if(t==='inv')loadInv();if(t==='loan')loadLoans();if(t==='rpt')loadRpt();if(t==='bak')loadBak();if(t==='web')loadWeb();if(t==='notes')loadNotes();if(t==='ai')fillAiStu();if(t==='comm'){drawComm();loadSmsLog()}if(t==='abs'){abFill();loadAbs()}if(t==='rep')loadReport();if(t==='learn')loadLearn();if(t==='art')loadArticles()}
 $('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)showTab(b.dataset.t)});
 function enter(){showApp(true);
   $('aTerm').innerHTML=opts(TOPICS.map(function(t){return [t,t]}));
