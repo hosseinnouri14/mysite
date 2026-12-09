@@ -57,6 +57,41 @@ var T={
  modern:function(c,p){return '<header class="nav"><div class="wrap"><a class="logo" href="#top">'+E(c.name)+'</a><nav>'+nav(c)+'</nav></div></header><section id="top" class="band"><div class="wrap hero"><div class="photo">'+ph(p)+'</div><div><span class="eyebrow">'+E(c.title)+'</span><h1>'+E(c.name)+'</h1><p class="lead"><b>'+E(c.headline)+'</b><br>'+E(c.lead)+'</p>'+heroBtns(c)+'</div></div></section><main class="wrap">'+secStats(c)+secAbout(c)+secPath(c)+secCourses(c)+secServices(c)+secBook(c)+'</main>'+foot(c)},
  side:function(c,p){return '<aside class="prof"><div class="photo">'+ph(p)+'</div><h1>'+E(c.name)+'</h1><p class="sub">'+E(c.title)+'</p><nav>'+nav(c)+'</nav><div class="links">'+soc(c)+'</div></aside><main id="top" class="cont"><section class="intro"><h2>'+E(c.headline)+'</h2><p class="lead">'+E(c.lead)+'</p>'+heroBtns(c)+'</section>'+secStats(c)+secAbout(c)+secPath(c)+secCourses(c)+secServices(c)+secBook(c)+foot(c)+'</main>'},
  minimal:function(c,p){return '<header class="top"><nav>'+nav(c)+'</nav></header><main id="top" class="col"><div class="photo">'+ph(p)+'</div><h1>'+E(c.name)+'</h1><p class="sub">'+E(c.title)+'</p><p class="lead"><b>'+E(c.headline)+'</b> '+E(c.lead)+'</p>'+heroBtns(c)+secStats(c)+secAbout(c)+secPath(c)+secCourses(c)+secServices(c)+secBook(c)+foot(c)+'</main>'}};
+/* ───── آمار بازدید (بدون کوکی؛ شناسه‌های ناشناس در مرورگر) ───── */
+var TR=null;
+function rnd(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4)}
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function ssGet(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
+function ssSet(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}
+function ev(type,name,label,extra){if(!TR||TR.n>=80)return;TR.n++;var r={sid:TR.sid,vid:TR.vid,type:type,name:name||null,label:label?String(label).slice(0,150):null,ref:TR.ctx.ref,utm_s:TR.ctx.us,utm_m:TR.ctx.um,utm_c:TR.ctx.uc,device:TR.ctx.dv,browser:TR.ctx.br,os:TR.ctx.os,lang:TR.ctx.lg,tz:TR.ctx.tz,sw:TR.ctx.sw,tpl:TR.ctx.tpl,dur:null,scroll:null};if(extra)for(var k in extra)r[k]=extra[k];TR.buf.push(r);if(!TR.t)TR.t=setTimeout(flush,4000)}
+function flush(){if(!TR||!TR.buf.length){if(TR)TR.t=null;return}var C=w.SITE_CONFIG,rows=TR.buf;TR.buf=[];TR.t=null;
+  try{fetch(C.url+'/rest/v1/analytics_events',{method:'POST',keepalive:true,headers:{apikey:C.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(rows)}).catch(function(){})}catch(e){}}
+function clsClick(a){var h=a.getAttribute('href')||'',t=(a.textContent||'').replace(/\s+/g,' ').trim().slice(0,100);
+  if(/^mailto:/i.test(h))return ['email',h.slice(7,60)];if(/t\.me|telegram/i.test(h))return ['telegram',t||h];if(/faradars\.org\/courses/i.test(h))return ['course',t];if(/blog\.faradars/i.test(h))return ['article',t];if(/faradars/i.test(h))return ['faradars',t||h];
+  if(/instagram/i.test(h))return ['instagram',t];if(/linkedin/i.test(h))return ['linkedin',t];if(a.closest('nav'))return ['menu',t];if(a.classList.contains('btn'))return ['cta',t];if(/^https?:/i.test(h))return ['link',t||h];return null}
+w.siteTrackStart=function(cfg){cfg=Object.assign({on:true,dnt:true,notice:true},cfg||{});var C=w.SITE_CONFIG;
+  if(w.__sitePreview||!cfg.on||!C||!C.key||C.key.indexOf('PASTE')===0||TR)return;
+  if(lsGet('yp-owner')==='1')return;
+  if(cfg.dnt&&(navigator.doNotTrack==='1'||w.doNotTrack==='1'||navigator.globalPrivacyControl))return;
+  if(navigator.webdriver||/bot|crawl|spider|headless|lighthouse|preview/i.test(navigator.userAgent||''))return;
+  var vid=lsGet('yp-vid');if(!vid){vid='v'+rnd();lsSet('yp-vid',vid)}var sid=ssGet('yp-sid');if(!sid){sid='s'+rnd();ssSet('yp-sid',sid)}
+  var u=navigator.userAgent||'',q=new URLSearchParams(location.search),rh='';try{rh=document.referrer?new URL(document.referrer).hostname:''}catch(e){}if(rh===location.hostname)rh='';
+  var sw=w.innerWidth||screen.width||0,tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  TR={sid:sid,vid:vid,buf:[],n:+(ssGet('yp-n')||0),t:null,t0:Date.now(),hid:0,hs:0,scroll:0,leaves:0,seen:JSON.parse(ssGet('yp-seen')||'{}'),
+    ctx:{ref:rh||null,us:q.get('utm_source'),um:q.get('utm_medium'),uc:q.get('utm_campaign'),dv:sw<768?'mobile':sw<1100?'tablet':'desktop',
+      br:/Edg\//.test(u)?'Edge':/OPR\/|Opera/.test(u)?'Opera':/SamsungBrowser/.test(u)?'Samsung':/Firefox\//.test(u)?'Firefox':/Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':'Other',
+      os:/Windows/.test(u)?'Windows':/Android/.test(u)?'Android':/iPhone|iPad|iPod/.test(u)?'iOS':/Mac OS/.test(u)?'macOS':/Linux/.test(u)?'Linux':'Other',lg:(navigator.language||'').slice(0,20),tz:tz.slice(0,60),sw:sw,tpl:((document.getElementById('site')||{}).className||'').replace('tpl-','')}};
+  if(!ssGet('yp-pv')){ssSet('yp-pv','1');ev('pv','home')}
+  var root=document.getElementById('site');
+  if(cfg.notice){var ft=root.querySelector('footer');if(ft)ft.insertAdjacentHTML('beforeend','<small class="trkn">این سایت آمار بازدید را به‌صورت ناشناس و بدون کوکی ثبت می‌کند.</small>')}
+  if('IntersectionObserver' in w){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var n=e.target.id==='top'?'hero':e.target.id;if(!TR.seen[n]){TR.seen[n]=1;ssSet('yp-seen',JSON.stringify(TR.seen));ev('section',n)}})},{threshold:.3});
+    root.querySelectorAll('section[id],#top').forEach(function(el){io.observe(el)})}
+  root.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;var c=clsClick(a);if(c)ev('click',c[0],c[1])});
+  w.addEventListener('scroll',function(){var h=document.documentElement,p=Math.round((w.scrollY+w.innerHeight)/Math.max(h.scrollHeight,1)*100);if(p>TR.scroll)TR.scroll=Math.min(p,100)},{passive:true});
+  function leave(){if(!TR||TR.leaves>=6)return;TR.leaves++;var sec=Math.round((Date.now()-TR.t0-TR.hid)/1000);ev('leave','leave',null,{dur:Math.min(Math.max(sec,0),7200),scroll:TR.scroll});ssSet('yp-n',String(TR.n));flush()}
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){TR.hs=Date.now();leave()}else if(TR.hs){TR.hid+=Date.now()-TR.hs;TR.hs=0}});
+  w.addEventListener('pagehide',leave)};
 function initBooking(c){var f=$('f');if(!f)return;var C=w.SITE_CONFIG,live=!!(C&&C.key&&C.key.indexOf('PASTE')!==0)&&!w.__sitePreview,slots={},sel=new Set(),cur=0,out=$('out'),txt=$('txt'),K=c.contact||{};
   function tm(s){var m=s*30;return fa(Math.floor(m/60))+':'+(m%60?'۳۰':'۰۰')}
   function label(k){var a=k.split('-');return DAYS[a[0]]+' '+tm(+a[1])+' تا '+tm(+a[1]+1)}
@@ -70,16 +105,18 @@ function initBooking(c){var f=$('f');if(!f)return;var C=w.SITE_CONFIG,live=!!(C&
   $('tabs').addEventListener('click',function(e){var b=e.target.closest('button[data-d]');if(!b)return;cur=+b.dataset.d;draw()});
   $('slots').addEventListener('click',function(e){var b=e.target.closest('button[data-k]');if(!b)return;var k=b.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);draw()});
   function chosen(){var a=Array.from(sel).sort(function(x,y){var p=x.split('-'),q=y.split('-');return p[0]-q[0]||p[1]-q[1]}).map(label),t=f.elements.time.value.trim();if(t)a.push(t);return a}
-  f.addEventListener('submit',async function(e){e.preventDefault();var d=new FormData(f),times=chosen(),keys=Array.from(sel),btn=f.querySelector('button[type=submit]');
+  var started=false;f.addEventListener('focusin',function(){if(!started){started=true;ev('goal','book_start')}});
+  f.addEventListener('submit',async function(e){e.preventDefault();ev('goal','book_submit');var d=new FormData(f),times=chosen(),keys=Array.from(sel),btn=f.querySelector('button[type=submit]');
     var m='سلام،\nمی‌خواهم کلاس خصوصی رزرو کنم.\n\nنام: '+d.get('name')+'\nتماس: '+d.get('contact')+'\nموضوع: '+d.get('topic')+'\nنحوه برگزاری: '+d.get('mode')+'\nنحوه آشنایی: '+d.get('source')+'\nزمان مناسب: '+(times.join('، ')||'-')+'\nتوضیحات: '+(d.get('msg')||'-');
     txt.textContent=m;$('mail').href='mailto:'+(K.email||'')+'?subject='+encodeURIComponent('رزرو کلاس خصوصی')+'&body='+encodeURIComponent(m);
     var tg=$('tg');if(K.telegram){tg.hidden=false;tg.href='https://t.me/'+String(K.telegram).replace(/^@/,'')+'?text='+encodeURIComponent(m)}
     if(live&&!d.get('website')){btn.disabled=true;
       try{var r=await fetch(C.url+'/rest/v1/bookings',{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({name:d.get('name'),contact:d.get('contact'),topic:d.get('topic'),mode:d.get('mode'),source:d.get('source'),msg:d.get('msg')||'',times:times,slot_keys:keys})});
-        if(!r.ok)throw new Error('fail');$('saved').textContent='درخواست شما ثبت شد و به‌زودی با شما تماس می‌گیرم.';f.reset();sel.clear();draw()}
+        if(!r.ok)throw new Error('fail');ev('goal','book_saved');$('saved').textContent='درخواست شما ثبت شد و به‌زودی با شما تماس می‌گیرم.';f.reset();sel.clear();draw()}
       catch(err){$('saved').textContent='ثبت در سایت ممکن نشد. لطفاً پیام را با ایمیل یا تلگرام بفرستید.'}btn.disabled=false}
     else{$('saved').textContent=w.__sitePreview?'(پیش‌نمایش: در حالت پیش‌نمایش چیزی ثبت نمی‌شود)':'پیام شما آماده است. آن را با یکی از دکمه‌های زیر برای من بفرستید.'}
     out.style.display='block';out.scrollIntoView({block:'nearest'})});
+  $('mail').addEventListener('click',function(){ev('goal','book_mail')});$('tg').addEventListener('click',function(){ev('goal','book_tg')});
   $('copy').addEventListener('click',function(){var b=this;try{navigator.clipboard.writeText(txt.textContent).then(function(){b.textContent='کپی شد'},function(){})}catch(e){}});
   draw();
   if(live)fetch(C.url+'/rest/v1/slots?select=day,slot,status',{headers:{apikey:C.key}}).then(function(r){return r.json()}).then(function(a){slots={};a.forEach(function(x){slots[x.day+'-'+x.slot]=x.status});for(var i=0;i<7;i++)if(hasFree(i)){cur=i;break}draw()}).catch(function(){})}

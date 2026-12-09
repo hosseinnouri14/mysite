@@ -93,3 +93,4 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
  .nav nav a:not(.cta){display:none}section{padding-top:46px}h2{font-size:25px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+.trkn{display:block;width:100%;font-size:12px;opacity:.7;margin-top:6px}

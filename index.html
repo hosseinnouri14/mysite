@@ -17,7 +17,7 @@
 <script src="site-core.js"></script>
 <script>
 (function(){
-  var root=document.getElementById('site'),C=window.SITE_CONFIG,preview=/[?&]preview=1/.test(location.search)&&window.parent!==window,content=null,photo='';
+  var cfg=null,root=document.getElementById('site'),C=window.SITE_CONFIG,preview=/[?&]preview=1/.test(location.search)&&window.parent!==window,content=null,photo='';
   window.__sitePreview=preview;
   function draw(){siteRender(content,photo,root)}
   try{var cache=JSON.parse(localStorage.getItem('siteCache')||'null');if(cache&&!preview){content=cache.home;photo=cache.photo||''}}catch(e){}
@@ -26,11 +26,11 @@
     window.addEventListener('message',function(e){if(e.origin!==location.origin)return;var d=e.data;if(d&&d.type==='site-preview'){content=d.content;photo=d.photo||'';draw()}});
     window.parent.postMessage({type:'site-ready'},location.origin);return}
   if(C&&C.key&&C.key.indexOf('PASTE')!==0){
-    fetch(C.url+'/rest/v1/site_content?select=key,value&key=in.(home,home_photo)',{headers:{apikey:C.key}}).then(function(r){return r.json()}).then(function(rows){
-      var h=null,p='';rows.forEach(function(x){if(x.key==='home')h=x.value;if(x.key==='home_photo')p=(x.value&&x.value.img)||''});
+    fetch(C.url+'/rest/v1/site_content?select=key,value&key=in.(home,home_photo,analytics_cfg)',{headers:{apikey:C.key}}).then(function(r){return r.json()}).then(function(rows){
+      var h=null,p='';rows.forEach(function(x){if(x.key==='home')h=x.value;if(x.key==='home_photo')p=(x.value&&x.value.img)||'';if(x.key==='analytics_cfg')cfg=x.value});
       if(!h&&!p)return;var same=JSON.stringify(h)===JSON.stringify(content)&&p===photo;content=h||content;photo=p;
       try{localStorage.setItem('siteCache',JSON.stringify({home:content,photo:photo}))}catch(e){}
-      if(!same)draw()}).catch(function(){})}
+      if(!same)draw()}).catch(function(){}).then(function(){siteTrackStart(cfg)})}
 })();
 </script>
 </body>

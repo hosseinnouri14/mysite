@@ -102,6 +102,7 @@ summary{cursor:pointer;font-weight:500}
 .th{height:84px;border-radius:8px;background:var(--surface);border:1px solid var(--line);padding:6px;display:grid;gap:4px;align-content:start;overflow:hidden}.th i,.th b{display:block;border-radius:3px}.th .r{display:flex;gap:5px;align-items:center}
 .pals{display:flex;gap:10px;flex-wrap:wrap}.pal{width:42px;height:42px;border-radius:50%;border:3px solid transparent;cursor:pointer;outline:1px solid var(--line)}.pal[aria-pressed=true]{border-color:var(--ink)}
 .lrow{display:grid;grid-template-columns:1fr auto;gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg)}.lfields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}.lbtn{display:flex;flex-direction:column;gap:4px}.lbtn button{border:1px solid var(--line);background:var(--surface);border-radius:8px;cursor:pointer;width:32px;height:30px;color:var(--ink)}.lbtn .red{color:var(--badink)}
+.trkn{display:block;width:100%}
 </style></head><body>
 <form id="login"><h1 style="margin:0">ورود مدیر</h1>
   <label>ایمیل مدیر<input type="email" id="em" required autocomplete="username" dir="ltr"></label>
@@ -229,6 +230,14 @@ summary{cursor:pointer;font-weight:500}
   <p class="hint">هر تغییر همان لحظه در پیش‌نمایش دیده می‌شود، ولی فقط بعد از «ذخیره و انتشار» روی سایت اصلی اعمال می‌شود.</p>
   <div class="webgrid"><div id="webForm"></div>
     <div class="card webprev" id="webPrev"><div class="bar" style="margin-bottom:8px"><b>پیش‌نمایش زنده</b><div class="seg" id="webDev"><button type="button" data-d="d" aria-pressed="true">رایانه</button><button type="button" data-d="m" aria-pressed="false">موبایل</button></div></div><iframe id="webFrame" title="پیش‌نمایش سایت" loading="lazy"></iframe></div></div>
+</section>
+
+<section id="t-an" hidden>
+  <div id="warn15" class="warnbox" hidden>جدول آمار سایت ساخته نشده است. فایل <b>supabase-admin15.sql</b> را در Supabase اجرا کنید.</div>
+  <div class="bar" style="margin-bottom:10px"><div class="seg" id="anViews"><button data-v="ov" aria-pressed="true">نمای کلی</button><button data-v="bh" aria-pressed="false">رفتار بازدیدکنندگان</button><button data-v="gl" aria-pressed="false">اهداف و تبدیل</button><button data-v="ev" aria-pressed="false">رویدادها و تنظیمات</button></div>
+    <select id="anDays" style="width:auto" aria-label="بازه زمانی"><option value="1">امروز</option><option value="7">۷ روز اخیر</option><option value="30" selected>۳۰ روز اخیر</option><option value="90">۹۰ روز اخیر</option><option value="m">ماه جاری (شمسی)</option></select>
+    <button class="btn ghost" id="anRefresh" type="button">به‌روزرسانی</button><span id="anInfo" class="hint" style="margin:0" role="status"></span></div>
+  <div id="anBody"></div>
 </section>
 
 <section id="t-rpt" hidden>
@@ -445,6 +454,13 @@ summary{cursor:pointer;font-weight:500}
   <label>مبلغ دریافتی وام (اختیاری)<input id="lePrincipal" dir="ltr" style="text-align:right" inputmode="numeric"></label><label>نرخ سود ٪ (اختیاری)<input id="leRate" inputmode="decimal"></label>
   <label class="w">یادداشت<input id="leNote"></label><p id="leSum" class="hint w" style="margin:0"></p></div>
   <p id="leErr" role="alert" style="color:var(--badink);margin:8px 0 0"></p>
+  <div class="btns" style="margin-top:12px"><button class="btn" type="submit">ذخیره</button><button class="btn ghost" type="button" data-close>بستن</button></div></form></dialog>
+
+<dialog id="dlgGoal" style="width:min(560px,94vw)"><form id="fGoal"><h2 id="gtH" style="margin-top:0">هدف جدید</h2><input type="hidden" id="gtId">
+  <div class="fg"><label class="w">نام هدف<input id="gtTitle" required placeholder="مثلاً ثبت درخواست رزرو"></label><label>نوع رویداد<select id="gtType"></select></label><label>رویداد<select id="gtName"></select></label>
+  <label>شامل این عبارت باشد (اختیاری)<input id="gtLabel" placeholder="مثلاً عنوان یک دوره"></label><label id="gtMinW" hidden>حداقل ثانیه ماندن<input id="gtMin" inputmode="numeric"></label>
+  <label>هدف ماهانه (تعداد، اختیاری)<input id="gtTarget" inputmode="numeric" placeholder="مثلاً ۲۰"></label></div>
+  <p id="gtErr" role="alert" style="color:var(--badink);margin:8px 0 0"></p>
   <div class="btns" style="margin-top:12px"><button class="btn" type="submit">ذخیره</button><button class="btn ghost" type="button" data-close>بستن</button></div></form></dialog>
 
 <dialog id="dlgImg" style="width:min(760px,96vw)"><img id="imgBig" alt=""><p id="imgCap" style="margin:8px 0;text-align:center"></p>
@@ -1861,8 +1877,9 @@ var GROUPS=[
   {id:'art',n:'مجله فرادرس',i:'📝',tabs:['art']},
   {id:'ai',n:'هوش مصنوعی',i:'🤖',tabs:['ai']},
   {id:'web',n:'سایت شخصی',i:'🌐',tabs:['web']},
+  {id:'an',n:'آمار سایت',i:'📊',tabs:['an']},
   {id:'bk',n:'گزارش و پشتیبان‌گیری',i:'🗂️',tabs:['rpt','bak']}];
-var TL={week:'برنامه هفتگی',cal:'برنامه روزانه',rep:'گزارش روزانه',site:'رزرو از سایت',notes:'یادداشت‌ها',stu:'دانش‌آموزان فعال',comm:'ارتباط با فراگیران',abs:'غیبت و کنسلی',stats:'آمار کلاس‌ها',fin:'مالی',loan:'وام و قسط',inv:'سرمایه‌گذاری',learn:'مسیر یادگیری',art:'مجله فرادرس',ai:'هوش مصنوعی',rpt:'گزارش‌ها',bak:'پشتیبان‌گیری',web:'ویرایش سایت'};
+var TL={week:'برنامه هفتگی',cal:'برنامه روزانه',rep:'گزارش روزانه',site:'رزرو از سایت',notes:'یادداشت‌ها',stu:'دانش‌آموزان فعال',comm:'ارتباط با فراگیران',abs:'غیبت و کنسلی',stats:'آمار کلاس‌ها',fin:'مالی',loan:'وام و قسط',inv:'سرمایه‌گذاری',learn:'مسیر یادگیری',art:'مجله فرادرس',ai:'هوش مصنوعی',rpt:'گزارش‌ها',bak:'پشتیبان‌گیری',web:'ویرایش سایت',an:'آمار سایت'};
 function groupOf(t){return GROUPS.filter(function(g){return g.tabs.indexOf(t)>-1})[0]||GROUPS[0]}
 function renderNav(t){var g=groupOf(t);try{localStorage.setItem('grp-'+g.id,t)}catch(e){}
   $('side').innerHTML=GROUPS.map(function(x){return '<button type="button" class="sbtn" data-g="'+x.id+'" aria-current="'+(x===g)+'"><span class="ico" aria-hidden="true">'+x.i+'</span><span>'+x.n+'</span></button>'}).join('');
@@ -2059,17 +2076,124 @@ $('webReset').onclick=function(){if(!confirm('همه متن‌ها و تنظیم
 $('webDev').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;document.querySelectorAll('#webDev button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});$('webPrev').classList.toggle('mob',b.dataset.d==='m')});
 window.addEventListener('beforeunload',function(e){if(webDirty){e.preventDefault();e.returnValue=''}});
 
+/* ========== آمار و ترافیک سایت ========== */
+var anView='ov',anEv=[],anPrev=[],anPrevKey='',anGoals=[],anCfg={on:true,dnt:true,notice:true},anMonth=null,anTimer=null,
+  ANCOL=['#2b7de0','#e07b2b','#1f9461','#8a4fd8','#e255a1','#14b8a6','#c79a12','#6366f1'],
+  ANN={hero:'بالای صفحه',about:'درباره من',path:'مسیر کاری',courses:'دوره‌ها و نوشته‌ها',services:'خدمات',book:'بخش رزرو',email:'ایمیل',telegram:'تلگرام',course:'دوره',article:'مقاله',faradars:'صفحه فرادرس',instagram:'اینستاگرام',linkedin:'لینکدین',menu:'فهرست صفحه',cta:'دکمه‌های اصلی',link:'لینک خارجی',book_start:'شروع پر کردن فرم رزرو',book_submit:'ارسال فرم رزرو',book_saved:'ثبت درخواست رزرو',book_mail:'ارسال رزرو با ایمیل',book_tg:'ارسال رزرو با تلگرام',leave:'ماندگاری در صفحه','*':'هر مورد'},
+  ANT={section:'دیده‌شدن بخش',click:'کلیک',goal:'رویداد هدف',leave:'ماندگاری'},
+  ANOPT={section:['hero','about','path','courses','services','book'],click:['email','telegram','course','article','faradars','instagram','linkedin','menu','cta','link'],goal:['book_start','book_submit','book_saved','book_mail','book_tg'],leave:['*']},
+  ANPRE=[{name:'ثبت درخواست رزرو',etype:'goal',ename:'book_saved'},{name:'ارسال فرم رزرو',etype:'goal',ename:'book_submit'},{name:'کلیک روی تلگرام',etype:'click',ename:'telegram'},{name:'کلیک روی ایمیل',etype:'click',ename:'email'},{name:'کلیک روی یک دوره',etype:'click',ename:'course'},{name:'مشاهده بخش دوره‌ها',etype:'section',ename:'courses'},{name:'ماندن بیش از ۶۰ ثانیه',etype:'leave',ename:'*',minval:60}],
+  ANDEV={mobile:'موبایل',tablet:'تبلت',desktop:'رایانه'};
+function anRange(){var v=$('anDays').value,t=new Date(),b=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1),a;
+  if(v==='m'){var s=addd(today(),-(jp(today()).day-1));a=new Date(s.getUTCFullYear(),s.getUTCMonth(),s.getUTCDate())}else a=new Date(b.getFullYear(),b.getMonth(),b.getDate()-(+v));return {a:a,b:b}}
+async function anFetch(a,b,max){var out=[],from=0,page=1000,cols='ts,sid,vid,type,name,label,ref,utm_s,utm_m,device,browser,os,lang,tz,dur,scroll,tpl';
+  while(out.length<max){var r=await rest('analytics_events?select='+cols+'&ts=gte.'+a.toISOString()+'&ts=lt.'+b.toISOString()+'&order=ts.asc',{headers:{Range:from+'-'+(from+page-1),'Range-Unit':'items'}});r=r||[];out=out.concat(r);$('anInfo').textContent='در حال دریافت… '+FD(out.length)+' رویداد';if(r.length<page)break;from+=page}return out}
+function srcOf(e){var u=String(e.utm_s||'').toLowerCase(),r=String(e.ref||'').toLowerCase(),x=u||r;if(!x)return 'مستقیم';
+  if(/google|bing|yahoo|duckduckgo|yandex/.test(x))return 'جستجو (گوگل و ...)';if(/t\.me|telegram/.test(x))return 'تلگرام';if(/instagram/.test(x))return 'اینستاگرام';if(/linkedin/.test(x))return 'لینکدین';if(/faradars/.test(x))return 'فرادرس';if(/yasan/.test(x))return 'آکادمی یاسان';if(/whatsapp|wa\.me/.test(x))return 'واتساپ';if(/twitter|x\.com|t\.co/.test(x))return 'ایکس (توییتر)';return u?'کمپین: '+u:r}
+function anSes(ev){var S={},order=[];ev.forEach(function(e){var s=S[e.sid];if(!s){s=S[e.sid]={sid:e.sid,vid:e.vid,t:e.ts,pv:0,secs:{},clicks:[],goals:[],dur:0,scroll:0,src:null,device:e.device,browser:e.browser,os:e.os,lang:e.lang,tpl:e.tpl,evs:[]};order.push(s)}
+  s.evs.push(e);if(e.type==='pv'){s.pv++;if(!s.src)s.src=srcOf(e)}else if(e.type==='section')s.secs[e.name]=1;else if(e.type==='click')s.clicks.push(e);else if(e.type==='goal')s.goals.push(e);else if(e.type==='leave'){s.dur=Math.max(s.dur,+e.dur||0);s.scroll=Math.max(s.scroll,+e.scroll||0)}});
+  order.forEach(function(s){if(!s.src)s.src=srcOf(s.evs[0])});return order}
+function isConv(s){return s.goals.some(function(g){return g.name==='book_saved'||g.name==='book_submit'})}
+function anMet(ses){var vis={},pv=0,ds=0,dn=0,bo=0,cv=0;ses.forEach(function(s){vis[s.vid]=(vis[s.vid]||0)+1;pv+=s.pv;if(s.dur>0){ds+=s.dur;dn++}
+    var inter=s.clicks.length||s.goals.length||Object.keys(s.secs).filter(function(k){return k!=='hero'}).length;if(s.pv<=1&&!inter&&s.dur<15)bo++;if(isConv(s))cv++});
+  var vk=Object.keys(vis);return {sessions:ses.length,visitors:vk.length,returning:vk.filter(function(v){return vis[v]>1}).length,pv:pv,avg:dn?ds/dn:0,bounce:ses.length?bo/ses.length*100:0,convN:cv,conv:ses.length?cv/ses.length*100:0}}
+function mmss(s){s=Math.round(s);return FD(Math.floor(s/60))+':'+FD(('0'+(s%60)).slice(-2))}
+function dlt(c,p){if(!p)return '';var d=(c-p)/p*100;return '<small style="color:'+(d<0?'var(--badink)':'var(--okink)')+'">'+(d<0?'▼ ':'▲ ')+FD(Math.abs(Math.round(d)))+'٪ نسبت به دوره قبل</small>'}
+function akpi(v,l,d){return '<div class="kpi"><b>'+v+'</b><span>'+l+'</span>'+(d?'<br>'+d:'')+'</div>'}
+function ahb(rows,total){var mx=rows.length?Math.max.apply(null,rows.map(function(r){return r[1]})):1;return rows.map(function(r,i){return '<div class="hb"><span title="'+esc(r[0])+'">'+esc(r[0])+'</span><i style="width:'+Math.max(2,r[1]/mx*100)+'%;background:'+(r[2]||ANCOL[i%ANCOL.length])+'"></i><span>'+FD(r[1])+(total?' ('+FD(Math.round(r[1]*100/total))+'٪)':'')+'</span></div>'}).join('')||'<p class="hint">داده‌ای نیست.</p>'}
+function acard(t,b,h){return '<div class="card"><h2 style="font-size:18px">'+t+'</h2>'+(h?'<p class="hint">'+h+'</p>':'')+b+'</div>'}
+function acnt(arr,fn){var o={};arr.forEach(function(x){var k=fn(x);if(k==null||k==='')return;o[k]=(o[k]||0)+1});return Object.keys(o).map(function(k){return [k,o[k]]}).sort(function(a,b){return b[1]-a[1]})}
+var jfl=new Intl.DateTimeFormat('en-u-ca-persian-nu-latn',{month:'numeric',day:'numeric'});
+function jshort(d){var o={};jfl.formatToParts(d).forEach(function(x){if(x.type==='month'||x.type==='day')o[x.type]=+x.value});return FD(o.day)+' '+JM[o.month-1]}
+async function loadAn(){await anLoadCfg();await anLoadGoals();await anLoadData();anRender();
+  clearInterval(anTimer);anTimer=setInterval(function(){if(!$('t-an').hidden&&anView==='ev'&&!document.hidden)anLoadData().then(anRender)},30000)}
+async function anLoadCfg(){try{var r=await rest('site_content?select=value&key=eq.analytics_cfg');if(r&&r[0])anCfg=Object.assign({on:true,dnt:true,notice:true},r[0].value)}catch(e){}}
+async function anLoadGoals(){try{anGoals=await rest('analytics_goals?select=*&order=id.asc')||[]}catch(e){anGoals=[]}}
+async function anLoadData(){var r=anRange(),len=r.b-r.a;$('anInfo').textContent='در حال دریافت…';
+  try{anEv=await anFetch(r.a,r.b,50000);$('warn15').hidden=true;
+    var key=r.a.getTime()+'-'+r.b.getTime();if(anView==='ov'&&anPrevKey!==key){anPrev=await anFetch(new Date(r.a-len),r.a,50000);anPrevKey=key}
+    if(anView==='gl'){var p=jp(today()),s=addd(today(),-(p.day-1));anMonth=await anFetch(new Date(s.getUTCFullYear(),s.getUTCMonth(),s.getUTCDate()),r.b,50000)}}
+  catch(e){anEv=[];if(e.message!=='auth')$('warn15').hidden=false}
+  $('anInfo').textContent=FD(anEv.length)+' رویداد'+(anEv.length>=50000?' (سقف نمایش)':'')}
+function anRender(){var f={ov:anOv,bh:anBh,gl:anGl,ev:anEvv}[anView];$('anBody').innerHTML='';f()}
+$('anViews').addEventListener('click',async function(e){var b=e.target.closest('button');if(!b)return;anView=b.dataset.v;document.querySelectorAll('#anViews button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});await anLoadData();anRender()});
+$('anDays').onchange=async function(){anPrevKey='';await anLoadData();anRender()};
+$('anRefresh').onclick=async function(){anPrevKey='';await anLoadData();anRender()};
+/* ---- نمای کلی ---- */
+function anOv(){var ses=anSes(anEv),m=anMet(ses),pm=anMet(anSes(anPrev)),h='',r=anRange(),days=Math.round((r.b-r.a)/864e5),step=days>45?7:1,n=Math.ceil(days/step),B=[];
+  for(var i=0;i<n;i++)B.push({a:new Date(r.a.getFullYear(),r.a.getMonth(),r.a.getDate()+i*step),v:{},s:0});
+  ses.forEach(function(s){var t=new Date(s.t),i=Math.floor((new Date(t.getFullYear(),t.getMonth(),t.getDate())-r.a)/864e5/step);if(i>=0&&i<n){B[i].s++;B[i].v[s.vid]=1}});
+  h+='<div class="kpis">'+akpi(FD(m.visitors),'بازدیدکننده',dlt(m.visitors,pm.visitors))+akpi(FD(m.sessions),'نشست (بازدید)',dlt(m.sessions,pm.sessions))+akpi(FD(m.pv),'بازدید صفحه',dlt(m.pv,pm.pv))+akpi(mmss(m.avg),'میانگین ماندگاری')+akpi(FD(Math.round(m.bounce))+'٪','نرخ پرش')+akpi(FD(+m.conv.toFixed(1))+'٪','نرخ تبدیل (رزرو)',FD(m.convN)+' درخواست')+akpi(FD(m.returning),'بازدیدکننده بازگشتی')+'</div>';
+  h+=acard('روند بازدید','<div class="chart">'+bars(B.map(function(x){return jshort(x.a)}),[{n:'بازدیدکننده',c:'var(--accent)',v:B.map(function(x){return Object.keys(x.v).length})},{n:'نشست',c:'var(--muted)',v:B.map(function(x){return x.s})}],1,' نفر')+'</div>',step>1?'هر ستون یک هفته':'هر ستون یک روز');
+  var tot=ses.length,src=acnt(ses,function(s){return s.src}).slice(0,8);
+  h+='<div class="g2">'+acard('منبع بازدید',ahb(src,tot),'بازدیدکننده‌ها از کجا آمده‌اند')+acard('دستگاه',ahb(acnt(ses,function(s){return ANDEV[s.device]||s.device}),tot))+'</div>';
+  h+='<div class="g2">'+acard('مرورگر',ahb(acnt(ses,function(s){return s.browser}).slice(0,6),tot))+acard('سیستم‌عامل',ahb(acnt(ses,function(s){return s.os}).slice(0,6),tot))+acard('زبان مرورگر',ahb(acnt(ses,function(s){return s.lang}).slice(0,5),tot))+'</div>';
+  var hr=new Array(24).fill(0),wk=new Array(7).fill(0);anEv.forEach(function(e){if(e.type!=='pv')return;var d=new Date(e.ts);hr[d.getHours()]++;wk[(d.getDay()+1)%7]++});
+  h+=acard('ساعت‌های پربازدید','<div class="chart">'+bars(hr.map(function(_,i){return FD(i)}),[{n:'بازدید',c:'var(--accent)',v:hr}],1,' بازدید')+'</div>','بر اساس ساعت محلی دستگاه شما')+acard('روزهای هفته','<div class="chart">'+bars(DAYS,[{n:'بازدید',c:'var(--accent)',v:wk}],1,' بازدید')+'</div>');
+  $('anBody').innerHTML=anEv.length?h:acard('هنوز بازدیدی ثبت نشده','<p>بعد از اجرای <b>supabase-admin15.sql</b> و بارگذاری فایل‌های جدید سایت، هر بازدید همین‌جا دیده می‌شود. بازدیدهای خودتان (از این دستگاه) به‌صورت پیش‌فرض حساب نمی‌شوند؛ برای آزمایش از یک گوشی یا مرورگر دیگر به سایت سر بزنید.</p>')}
+/* ---- رفتار ---- */
+function anBh(){var ses=anSes(anEv),n=ses.length||1,h='',secs=['hero','about','path','courses','services','book'];
+  h+=acard('مسیر بازدیدکننده در صفحه','<div>'+ahb([['شروع بازدید',ses.length,'var(--muted)']].concat(secs.map(function(k,i){return [ANN[k],ses.filter(function(s){return s.secs[k]}).length]})),n)+'</div>','چند درصد بازدیدها هر بخش را دیده‌اند (قیف دیده‌شدن)');
+  var withScroll=ses.filter(function(s){return s.dur>0}),b=[['کمتر از ۲۵٪',0,25],['۲۵ تا ۵۰٪',25,50],['۵۰ تا ۷۵٪',50,75],['۷۵ تا ۱۰۰٪',75,101]],db=[['زیر ۱۰ ثانیه',0,10],['۱۰ تا ۳۰ ثانیه',10,30],['۳۰ تا ۶۰ ثانیه',30,60],['۱ تا ۳ دقیقه',60,180],['بیش از ۳ دقیقه',180,1e9]];
+  h+='<div class="g2">'+acard('عمق اسکرول',ahb(b.map(function(x){return [x[0],withScroll.filter(function(s){return s.scroll>=x[1]&&s.scroll<x[2]}).length]}),withScroll.length),'بر اساس بازدیدهایی که خروجشان ثبت شده')+acard('مدت ماندن در سایت',ahb(db.map(function(x){return [x[0],withScroll.filter(function(s){return s.dur>=x[1]&&s.dur<x[2]}).length]}),withScroll.length))+'</div>';
+  var ck={};anEv.forEach(function(e){if(e.type!=='click')return;var k=e.name+'|'+(e.label||'');var o=ck[k]||(ck[k]={n:e.name,l:e.label||'',c:0,s:{}});o.c++;o.s[e.sid]=1});
+  var rows=Object.keys(ck).map(function(k){return ck[k]}).sort(function(a,b){return b.c-a.c}).slice(0,20);
+  h+=acard('پرکلیک‌ترین موارد','<div class="tbl num"><table style="min-width:520px"><thead><tr><th style="text-align:right">نوع</th><th style="text-align:right">عنوان</th><th>کلیک</th><th>بازدید یکتا</th></tr></thead><tbody>'+(rows.map(function(x){return '<tr><td style="text-align:right">'+esc(ANN[x.n]||x.n)+'</td><td style="text-align:right">'+esc(x.l)+'</td><td>'+FD(x.c)+'</td><td>'+FD(Object.keys(x.s).length)+'</td></tr>'}).join('')||'<tr><td colspan="4" style="text-align:center;color:var(--muted)">کلیکی ثبت نشده است.</td></tr>')+'</tbody></table></div>');
+  var seg=function(t,fn){var o={};ses.forEach(function(s){var k=fn(s);if(!k)return;var x=o[k]||(o[k]={s:0,c:0});x.s++;if(isConv(s))x.c++});var ks=Object.keys(o).sort(function(a,b){return o[b].s-o[a].s}).slice(0,8);
+    return acard(t,'<div class="tbl num"><table style="min-width:360px"><thead><tr><th style="text-align:right"></th><th>بازدید</th><th>درخواست رزرو</th><th>نرخ تبدیل</th></tr></thead><tbody>'+ks.map(function(k){return '<tr><td style="text-align:right">'+esc(k)+'</td><td>'+FD(o[k].s)+'</td><td>'+FD(o[k].c)+'</td><td>'+FD(+(o[k].c/o[k].s*100).toFixed(1))+'٪</td></tr>'}).join('')+'</tbody></table></div>')};
+  h+='<div class="g2">'+seg('کیفیت منابع (نرخ تبدیل)',function(s){return s.src})+seg('به تفکیک دستگاه',function(s){return ANDEV[s.device]||s.device})+seg('به تفکیک طرح سایت',function(s){return s.tpl})+'</div>';
+  var m=anMet(ses);h+=acard('تازه‌وارد یا بازگشتی',ahb([['بازدیدکننده تازه',m.visitors-m.returning],['بازدیدکننده بازگشتی (بیش از یک بازدید در این بازه)',m.returning]],m.visitors));
+  $('anBody').innerHTML=anEv.length?h:acard('هنوز بازدیدی ثبت نشده','<p class="hint">پس از ثبت اولین بازدیدها تحلیل رفتار اینجا ساخته می‌شود.</p>')}
+/* ---- اهداف ---- */
+function goalMatch(g,e){if(e.type!==g.etype)return false;if(g.ename&&g.ename!=='*'&&e.name!==g.ename)return false;if(g.elabel&&String(e.label||'').indexOf(g.elabel)<0)return false;if(g.minval&&g.etype==='leave'&&!((+e.dur||0)>=g.minval))return false;return true}
+function sesGoal(s,g){return s.evs.some(function(e){return goalMatch(g,e)})}
+function anGl(){var ses=anSes(anEv),n=ses.length,ms=anMonth?anSes(anMonth):[],h='';
+  var funnel=[['دیدن بخش رزرو',function(s){return s.secs.book}],['شروع پر کردن فرم',function(s){return s.goals.some(function(g){return g.name==='book_start'})}],['ارسال فرم',function(s){return s.goals.some(function(g){return g.name==='book_submit'})}],['ثبت درخواست در سایت',function(s){return s.goals.some(function(g){return g.name==='book_saved'})}]];
+  h+=acard('قیف رزرو کلاس','<div>'+ahb([['همه بازدیدها',n,'var(--muted)']].concat(funnel.map(function(f){return [f[0],ses.filter(f[1]).length]})),n)+'</div>','ریزش بازدیدکننده در هر مرحله از رزرو');
+  var rows=anGoals.map(function(g){var c=ses.filter(function(s){return sesGoal(s,g)}).length,mc=ms.filter(function(s){return sesGoal(s,g)}).length,pct=g.target?Math.min(100,Math.round(mc*100/g.target)):null;
+    return '<tr><td style="text-align:right"><b>'+esc(g.name)+'</b><br><small class="hint">'+esc(ANT[g.etype])+': '+esc(ANN[g.ename]||g.ename)+(g.elabel?' ('+esc(g.elabel)+')':'')+(g.minval?' ≥ '+FD(g.minval)+' ثانیه':'')+'</small></td><td>'+FD(c)+'</td><td>'+(n?FD(+(c/n*100).toFixed(1)):'۰')+'٪</td><td>'+(g.target?'<div class="pb"><i style="width:'+pct+'%"></i></div><small>'+FD(mc)+' از '+FD(g.target)+' در این ماه ('+FD(pct)+'٪)</small>':'<small class="hint">بدون هدف ماهانه</small>')+'</td><td style="white-space:nowrap"><button class="mini" data-ge="'+g.id+'">ویرایش</button> <button class="mini" style="background:var(--badink);color:#fff" data-gd="'+g.id+'">حذف</button></td></tr>'}).join('');
+  h+=acard('اهداف شما','<div class="bar" style="margin-bottom:8px"><button class="btn" id="anAddGoal" type="button">+ هدف جدید</button>'+ANPRE.filter(function(p){return !anGoals.some(function(g){return g.etype===p.etype&&g.ename===p.ename&&(g.minval||0)===(p.minval||0)})}).slice(0,4).map(function(p,i){return '<button class="btn ghost" data-pre="'+ANPRE.indexOf(p)+'" type="button">+ '+p.name+'</button>'}).join('')+'</div><div class="tbl num"><table style="min-width:640px"><thead><tr><th style="text-align:right">هدف</th><th>بازدید موفق</th><th>نرخ تبدیل</th><th style="text-align:right">پیشرفت هدف ماهانه</th><th></th></tr></thead><tbody>'+(rows||'<tr><td colspan="5" style="text-align:center;color:var(--muted)">هنوز هدفی تعریف نکرده‌اید. از دکمه‌های بالا یک هدف آماده اضافه کنید.</td></tr>')+'</tbody></table></div>','هدف یعنی کاری که می‌خواهید بازدیدکننده انجام دهد (مثلاً ثبت درخواست رزرو). «نرخ تبدیل» درصد بازدیدهایی است که آن کار را انجام داده‌اند؛ «هدف ماهانه» را برای پیگیری پیشرفت ماه شمسی جاری می‌نویسید.');
+  $('anBody').innerHTML=h}
+$('anBody').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.id==='anAddGoal')openGoal();
+  else if(b.dataset.pre!==undefined)openGoal(Object.assign({id:'',elabel:'',minval:'',target:''},ANPRE[+b.dataset.pre]));
+  else if(b.dataset.ge)openGoal(anGoals.filter(function(g){return String(g.id)===b.dataset.ge})[0]);
+  else if(b.dataset.gd){if(confirm('این هدف حذف شود؟'))del('analytics_goals','id=eq.'+b.dataset.gd).then(anLoadGoals).then(anRender).catch(function(){toast('حذف نشد',1)})}
+  else if(b.id==='anSaveCfg')anSaveCfg();else if(b.id==='anCsv')anCsv();else if(b.id==='anPurge')anPurge()});
+function gnames(){var t=$('gtType').value,cur=$('gtName').value;$('gtName').innerHTML=ANOPT[t].map(function(k){return '<option value="'+k+'"'+(k===cur?' selected':'')+'>'+(ANN[k]||k)+'</option>'}).join('');$('gtMinW').hidden=t!=='leave'}
+function openGoal(g){g=g||{id:'',name:'',etype:'goal',ename:'book_saved',elabel:'',minval:'',target:''};
+  $('gtId').value=g.id||'';$('gtTitle').value=g.name;$('gtType').innerHTML=Object.keys(ANT).map(function(k){return '<option value="'+k+'"'+(k===g.etype?' selected':'')+'>'+ANT[k]+'</option>'}).join('');$('gtName').value=g.ename;gnames();$('gtName').value=g.ename;
+  $('gtLabel').value=g.elabel||'';$('gtMin').value=g.minval||'';$('gtTarget').value=g.target||'';$('gtErr').textContent='';$('gtH').textContent=g.id?'ویرایش هدف':'هدف جدید';$('dlgGoal').showModal()}
+$('gtType').onchange=gnames;
+$('fGoal').addEventListener('submit',async function(e){e.preventDefault();var id=$('gtId').value,o={name:$('gtTitle').value.trim(),etype:$('gtType').value,ename:$('gtName').value||'*',elabel:$('gtLabel').value.trim()||null,minval:NUM($('gtMin').value)||null,target:NUM($('gtTarget').value)||null};
+  if(!o.name){$('gtErr').textContent='نام هدف را بنویسید.';return}
+  try{if(id)await patch('analytics_goals','id=eq.'+id,o);else await post('analytics_goals',o);$('dlgGoal').close();await anLoadGoals();anRender();toast('ذخیره شد')}catch(x){$('gtErr').textContent='ذخیره نشد؛ آیا supabase-admin15.sql اجرا شده است؟'}});
+/* ---- رویدادها و تنظیمات ---- */
+function anEvv(){var now=Date.now(),act={};anEv.forEach(function(e){if(now-new Date(e.ts).getTime()<5*60000)act[e.sid]=1});var last=anEv.slice(-80).reverse(),own=false;try{own=localStorage.getItem('yp-owner')==='1'}catch(e){}
+  var tcol={pv:'#2b7de0',section:'#8a4fd8',click:'#e07b2b',goal:'#1f9461',leave:'#6b7a80'},tn={pv:'بازدید',section:'بخش',click:'کلیک',goal:'هدف',leave:'خروج'};
+  var h=acard('همین الان','<div class="kpis">'+akpi(FD(Object.keys(act).length),'بازدیدکننده فعال (۵ دقیقه اخیر)')+akpi(FD(anEv.length),'رویداد در این بازه')+'</div>','این بخش هر ۳۰ ثانیه خودکار تازه می‌شود.');
+  h+=acard('آخرین رویدادها','<div class="tbl num" style="max-height:48vh;overflow:auto"><table style="min-width:640px"><thead><tr><th style="text-align:right">زمان</th><th>نوع</th><th style="text-align:right">مورد</th><th>منبع</th><th>دستگاه</th></tr></thead><tbody>'+(last.map(function(e){return '<tr><td style="text-align:right;white-space:nowrap">'+new Date(e.ts).toLocaleString('fa-IR')+'</td><td><span class="stat" style="background:'+tcol[e.type]+'">'+tn[e.type]+'</span></td><td style="text-align:right">'+esc((ANN[e.name]||e.name)+(e.label?' — '+e.label:''))+'</td><td>'+esc(srcOf(e))+'</td><td>'+esc(ANDEV[e.device]||e.device)+'</td></tr>'}).join('')||'<tr><td colspan="5" style="text-align:center;color:var(--muted)">رویدادی نیست.</td></tr>')+'</tbody></table></div><div class="btns" style="margin-top:8px"><button class="btn ghost" id="anCsv" type="button">دانلود CSV رویدادها</button></div>');
+  h+=acard('تنظیمات ردیابی','<div style="display:grid;gap:8px"><label class="chk"><input type="checkbox" id="anOn"'+(anCfg.on?' checked':'')+'> ثبت آمار بازدید روشن باشد</label><label class="chk"><input type="checkbox" id="anDnt"'+(anCfg.dnt?' checked':'')+'> اگر مرورگر بازدیدکننده «ردیابی نکن (DNT)» را فعال کرده بود، ثبت نشود</label><label class="chk"><input type="checkbox" id="anNotice"'+(anCfg.notice?' checked':'')+'> یک جمله کوتاه درباره ثبت ناشناس آمار پایین سایت نمایش داده شود</label><label class="chk"><input type="checkbox" id="anOwn"'+(own?' checked':'')+'> بازدیدهای من از این دستگاه حساب نشود</label>'+
+    '<div class="btns"><button class="btn" id="anSaveCfg" type="button">ذخیره تنظیمات</button></div></div><p class="hint" style="margin:10px 0 4px">ثبت آمار بدون کوکی است؛ هر بازدیدکننده فقط یک شناسه تصادفی ناشناس در مرورگرش دارد و هیچ اطلاعات شخصی (نام، IP، ایمیل) ذخیره نمی‌شود. تنظیمات روشن/خاموش بودن بعد از ذخیره، روی بازدیدهای بعدی اثر می‌گذارد.</p>'+
+    '<div class="bar"><select id="anKeep" style="width:auto"><option value="90">قدیمی‌تر از ۹۰ روز</option><option value="180">قدیمی‌تر از ۱۸۰ روز</option><option value="365">قدیمی‌تر از یک سال</option></select><button class="btn red" id="anPurge" type="button">حذف رویدادهای قدیمی</button></div>');
+  $('anBody').innerHTML=h;$('anOwn').onchange=function(){try{localStorage.setItem('yp-owner',this.checked?'1':'0')}catch(e){}toast(this.checked?'بازدیدهای این دستگاه حساب نمی‌شود':'بازدیدهای این دستگاه هم حساب می‌شود')}}
+async function anSaveCfg(){var c={on:$('anOn').checked,dnt:$('anDnt').checked,notice:$('anNotice').checked};
+  try{await rest('site_content',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify([{key:'analytics_cfg',value:c,updated_at:new Date().toISOString()}])});anCfg=c;toast('تنظیمات ذخیره شد')}catch(e){toast('ذخیره نشد؛ آیا supabase-admin14.sql و admin15 اجرا شده‌اند؟',1)}}
+function anCsv(){var L=['time,session,visitor,type,name,label,source,device,browser,os,lang,duration,scroll'].concat(anEv.map(function(e){return [e.ts,e.sid,e.vid,e.type,e.name,e.label,srcOf(e),e.device,e.browser,e.os,e.lang,e.dur,e.scroll].map(function(c){return '"'+String(c==null?'':c).replace(/"/g,'""')+'"'}).join(',')}));dlBlob('\ufeff'+L.join('\n'),'text/csv;charset=utf-8','site-events-'+iso(today())+'.csv')}
+async function anPurge(){var d=+$('anKeep').value;if(!confirm('رویدادهای قدیمی‌تر از '+FD(d)+' روز برای همیشه حذف شود؟ (پیشنهاد: قبلش از «دانلود CSV» یا بخش پشتیبان‌گیری نسخه بگیرید.)'))return;
+  try{await del('analytics_events','ts=lt.'+new Date(Date.now()-d*864e5).toISOString());toast('رویدادهای قدیمی حذف شد');await anLoadData();anRender()}catch(e){toast('حذف نشد',1)}}
+
 /* ---------- تب‌ها و شروع ---------- */
 function showTab(t){if(sessionStorage.getItem('tab')==='rep'&&t!=='rep')flushReport();sessionStorage.setItem('tab',t);renderNav(t);
   document.querySelectorAll('#tabs button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)});
-  ['week','cal','rep','stu','comm','abs','stats','fin','loan','inv','learn','art','notes','ai','site','rpt','bak','web'].forEach(function(x){$('t-'+x).hidden=x!==t});
-  if(t==='stats'){loadEntry();report()}if(t==='site'&&!siteLoaded)loadSite();if(t==='cal')loadCal();if(t==='fin')loadFin();if(t==='inv')loadInv();if(t==='loan')loadLoans();if(t==='rpt')loadRpt();if(t==='bak')loadBak();if(t==='web')loadWeb();if(t==='notes')loadNotes();if(t==='ai')fillAiStu();if(t==='comm'){drawComm();loadSmsLog()}if(t==='abs'){abFill();loadAbs()}if(t==='rep')loadReport();if(t==='learn')loadLearn();if(t==='art')loadArticles()}
+  ['week','cal','rep','stu','comm','abs','stats','fin','loan','inv','learn','art','notes','ai','site','rpt','bak','web','an'].forEach(function(x){$('t-'+x).hidden=x!==t});
+  if(t==='stats'){loadEntry();report()}if(t==='site'&&!siteLoaded)loadSite();if(t==='cal')loadCal();if(t==='fin')loadFin();if(t==='inv')loadInv();if(t==='loan')loadLoans();if(t==='rpt')loadRpt();if(t==='bak')loadBak();if(t==='web')loadWeb();if(t==='an')loadAn();if(t==='notes')loadNotes();if(t==='ai')fillAiStu();if(t==='comm'){drawComm();loadSmsLog()}if(t==='abs'){abFill();loadAbs()}if(t==='rep')loadReport();if(t==='learn')loadLearn();if(t==='art')loadArticles()}
 $('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)showTab(b.dataset.t)});
 function enter(){showApp(true);
   $('aTerm').innerHTML=opts(TOPICS.map(function(t){return [t,t]}));
   jsel('eDate',today());jsel('rDate',today());buildEntry();
   if(window.matchMedia('(max-width:700px)').matches)view=String(wd(today()));
-  loadCore();loadPrefsRemote();initModules();loadNotes();loadArticles();loadLoans();bkCheck();loadFontRemote();loadAvatar();showTab(sessionStorage.getItem('tab')||'week')}
+  loadCore();loadPrefsRemote();initModules();loadNotes();loadArticles();try{if(localStorage.getItem('yp-owner')===null)localStorage.setItem('yp-owner','1')}catch(e){}loadLoans();bkCheck();loadFontRemote();loadAvatar();showTab(sessionStorage.getItem('tab')||'week')}
 if(!C||!C.key||C.key.indexOf('PASTE')===0){$('lerr').textContent='فایل config.js هنوز تنظیم نشده است.'}
 else if(tok)enter();
 </script></body></html>
