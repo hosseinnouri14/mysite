@@ -34,16 +34,6 @@ textarea{min-height:70px;resize:vertical}label{display:grid;gap:3px;font-size:14
 .sc thead th{position:sticky;top:0;background:var(--surface);z-index:2;font-weight:500;color:var(--muted)}.sc thead th.today{color:var(--accent);font-weight:700}
 .sc tbody th{position:sticky;right:0;background:var(--surface);z-index:1;white-space:nowrap;font-weight:400;color:var(--muted);min-width:120px}.sc thead th:first-child{right:0;z-index:3}
 .add{width:100%;background:var(--bg);border:0;border-radius:8px;padding:6px 8px;color:var(--muted);cursor:pointer;text-align:right}.add:hover{background:var(--soft)}
-#wkView.full #sc{max-height:none}
-#wkView.full{position:fixed;inset:10px;z-index:51;background:var(--bg);padding:14px;border-radius:16px;box-shadow:0 10px 50px rgba(0,0,0,.4);overflow:auto;display:flex;flex-direction:column}
-#wkView.full .sc{flex:1;max-height:none!important}
-#wkBackdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50}
-.sc.rowsmode table{min-width:1700px}
-.sc.rowsmode th,.sc.rowsmode td{min-width:58px;padding:4px 3px;font-size:12.5px}
-.sc.rowsmode tbody th{min-width:110px}
-.sc.rowsmode .add{padding:4px 2px;font-size:16px;line-height:1}
-#wkView.full .sc.rowsmode{font-size:15px}
-#wkView.full .sc.rowsmode th,#wkView.full .sc.rowsmode td{min-width:72px;padding:6px 4px;font-size:14px}
 .t-premium{--c:var(--ty-premium)}.t-economy{--c:var(--ty-economy)}.t-gapino{--c:var(--ty-gapino)}.t-vip{--c:var(--ty-vip)}.t-mentors{--c:var(--ty-mentors)}
 .cls{border-inline-start:4px solid var(--c);background:color-mix(in srgb,var(--c) 20%,var(--surface));border-radius:8px;padding:5px 8px;text-align:right;display:grid;gap:1px;height:100%;line-height:1.6}
 .cls small{color:var(--muted)}.badge{font-size:12px;color:#fff;font-weight:700;border-radius:99px;padding:0 10px;justify-self:start;line-height:1.7}
@@ -120,19 +110,10 @@ summary{cursor:pointer;font-weight:500}
   <button class="btn" type="submit">ورود</button><p id="lerr" role="alert" style="margin:0;color:var(--badink)"></p></form>
 
 <div id="app" hidden>
-<header class="top"><div class="wrap"><div class="brand"><button type="button" class="avatar" id="avBtn" aria-label="تصویر پروفایل (برای تغییر بزنید)"><img id="avImg" alt="" hidden><span id="avInit">👤</span></button><h1>پنل مدیریت</h1></div><div class="btns"><span id="licBadge" class="hint" style="margin:0 6px" hidden></span><button class="btn ghost" id="openSet">⚙ تنظیمات</button><a class="btn ghost" href="index.html">مشاهده سایت</a><button class="btn ghost" id="logout">خروج</button></div></div></header>
-<section id="licenseGate" class="wrap" style="max-width:560px;margin:50px auto" hidden>
-  <div class="card">
-    <h2 id="lgTitle" style="margin-top:0">فعال‌سازی پنل</h2>
-    <p id="lgMsg" class="hint"></p>
-    <div class="fg"><label class="w">کلید فعال‌سازی<input id="lgKey" dir="ltr" style="text-align:right" placeholder="YP-XXXX-XXXX-XXXX"></label></div>
-    <p id="lgErr" role="alert" style="color:var(--badink);margin:6px 0 0"></p>
-    <div class="btns" style="margin-top:12px"><button class="btn" id="lgGo" type="button">فعال‌سازی</button><button class="btn ghost" id="lgRetry" type="button">بررسی دوباره</button></div>
-    <p class="hint" style="margin-top:14px">کلید فعال‌سازی را از فروشنده این محصول دریافت می‌کنید. بدون کلید معتبر، امکان ثبت یا ویرایش اطلاعات در پنل نیست.</p>
-  </div>
-</section>
-<div class="wrap shell" id="shellWrap" style="padding-top:12px"><aside class="side" id="side" aria-label="بخش‌های پنل"></aside><main class="content">
+<header class="top"><div class="wrap"><div class="brand"><button type="button" class="avatar" id="avBtn" aria-label="تصویر پروفایل (برای تغییر بزنید)"><img id="avImg" alt="" hidden><span id="avInit">ح</span></button><h1>پنل مدیریت</h1></div><div class="btns"><button class="btn ghost" id="openSet">⚙ تنظیمات</button><a class="btn ghost" href="index.html">مشاهده سایت</a><button class="btn ghost" id="logout">خروج</button></div></div></header>
+<div class="wrap shell" style="padding-top:12px"><aside class="side" id="side" aria-label="بخش‌های پنل"></aside><main class="content">
 <div id="bdBanner" class="warnbox" style="background:var(--okbg);color:var(--okink)" hidden></div>
+<div id="artBanner" class="warnbox" hidden></div>
 <div id="loanBanner" class="warnbox" hidden></div>
 <div id="bkBanner" class="warnbox" hidden></div>
 <div id="warn" hidden>جدول‌های پنل هنوز ساخته نشده‌اند. فایل <b>supabase-admin.sql</b> را یک‌بار در Supabase (SQL Editor) اجرا کنید.</div>
@@ -143,12 +124,11 @@ summary{cursor:pointer;font-weight:500}
   <div id="warn6" class="warnbox" hidden>جدول‌های برنامه ثابت و کلاس جبرانی ساخته نشده‌اند. فایل <b>supabase-admin6.sql</b> را در Supabase اجرا کنید.</div>
   <div class="bar" style="justify-content:space-between;margin-bottom:8px"><div class="btns"><button class="btn ghost" id="wkPrev">هفته قبل</button><button class="btn ghost" id="wkNow">این هفته</button><button class="btn ghost" id="wkNext">هفته بعد</button><b id="wkLabel"></b></div>
     <div class="btns"><button class="btn" id="addClass">+ کلاس جدید</button><button class="btn ghost" id="addFixed">+ برنامه ثابت شخصی</button><button class="btn ghost" id="addMk">+ کلاس جبرانی</button></div></div>
-  <div class="bar" style="justify-content:space-between;margin-bottom:10px"><div class="seg" id="views"></div><button class="btn ghost" id="wkZoom" type="button">🔍 بزرگ‌نمایی</button></div>
-  <div id="wkView"><div class="legend" id="legend"></div>
+  <div class="bar" style="margin-bottom:10px"><div class="seg" id="views"></div></div>
+  <div class="legend" id="legend"></div>
   <div class="sc" id="sc"><table id="wt"></table></div>
-  <div class="dl" id="daylist" hidden></div></div>
+  <div class="dl" id="daylist" hidden></div>
 </section>
-<div id="wkBackdrop" hidden></div>
 
 <section id="t-stu" hidden>
   <div class="card" id="bdCard" hidden><h2 style="font-size:17px;margin:0 0 6px">🎂 تولدهای ۳۰ روز آینده</h2><div id="bdList"></div></div>
@@ -320,7 +300,13 @@ summary{cursor:pointer;font-weight:500}
   </div>
 </section>
 
-
+<section id="t-art" hidden>
+  <div id="warn8" class="warnbox" hidden>جدول مقالات ساخته نشده است. فایل <b>supabase-admin8.sql</b> را در Supabase اجرا کنید.</div>
+  <div class="bar" style="margin-bottom:10px;justify-content:space-between"><div class="bar"><input id="arQ" placeholder="جستجوی عنوان یا کلمه کلیدی" style="max-width:240px"><select id="arSort" style="width:auto" aria-label="مرتب‌سازی"><option value="due">مرتب‌سازی: نزدیک‌ترین موعد</option><option value="new">مرتب‌سازی: جدیدترین</option><option value="status">مرتب‌سازی: وضعیت</option></select></div><button class="btn" id="addArt">+ مقاله جدید</button></div>
+  <div class="seg" id="arFilter" style="margin-bottom:10px"></div>
+  <div class="kpis" id="arKpi"></div>
+  <div class="lcards" id="arList"></div>
+</section>
 
 <section id="t-notes" hidden>
   <div class="bar" style="margin-bottom:10px;justify-content:space-between"><div class="bar"><input id="nq" placeholder="جستجو در یادداشت‌ها" style="max-width:240px"><select id="nSort" style="width:auto" aria-label="مرتب‌سازی"><option value="new">مرتب‌سازی: جدیدترین</option><option value="due">مرتب‌سازی: نزدیک‌ترین زمان</option></select></div>
@@ -330,7 +316,17 @@ summary{cursor:pointer;font-weight:500}
   <div class="notes" id="nl"></div>
 </section>
 
-
+<section id="t-ai" hidden>
+  <div class="card"><h2>پرامپت و هوش مصنوعی</h2><p class="hint">پیام خود را بنویسید و بفرستید. گفتگو تا وقتی صفحه باز است ادامه پیدا می‌کند.</p>
+    <details><summary>نقش و دستور کلی هوش مصنوعی</summary><textarea id="aiSys" style="margin-top:8px"></textarea></details>
+    <div class="bar" style="margin-top:10px"><select id="aiTpl" style="max-width:240px"><option value="">قالب آماده…</option><option value="0">طرح درس یک جلسه</option><option value="1">تمرین و پروژه کوچک</option><option value="2">بازخورد برای دانش‌آموز و والدین</option><option value="3">ایده محتوای مقاله</option></select>
+      <select id="aiStu" style="max-width:220px"></select><button class="btn ghost" id="aiAddStu" type="button">افزودن اطلاعات دانش‌آموز</button></div>
+    <p class="hint" style="margin-top:6px">اطلاعات دانش‌آموز فقط با زدن «ارسال» و داخل همان پیام به سرویس هوش مصنوعی فرستاده می‌شود.</p>
+    <div class="chat" id="chatbox"></div>
+    <textarea id="aiIn" rows="4" placeholder="پرامپت خود را بنویسید… (Ctrl+Enter برای ارسال)"></textarea>
+    <div class="btns" style="margin-top:8px"><button class="btn" id="aiSend">ارسال</button><button class="btn ghost" id="aiClear">گفتگوی جدید</button><span id="aiBusy" hidden>در حال دریافت پاسخ…</span></div>
+    <div id="aiErr" class="warnbox" style="margin-top:10px" hidden></div></div>
+</section>
 </main></div></div>
 
 <dialog id="dlgTask"><form id="fTask"><h2 id="tTitleH" style="margin-top:0">کار شخصی</h2><input type="hidden" id="tId">
@@ -390,7 +386,23 @@ summary{cursor:pointer;font-weight:500}
   <div class="btns" style="margin-top:8px"><button class="btn ghost" id="nfCopy" type="button">کپی متن</button><button class="btn ghost" id="nfDone" type="button">اطلاع دادم (ثبت دستی)</button><button class="btn ghost" type="button" data-close>بستن</button></div>
   <p id="nfRes" role="status" style="margin:8px 0 0;font-weight:700"></p></dialog>
 
-
+<dialog id="dlgArt" style="width:min(760px,96vw)"><form id="fArt"><h2 id="arH" style="margin-top:0">مقاله جدید</h2><input type="hidden" id="arId">
+  <div class="fg"><label class="w">عنوان مقاله<input id="arTitle" required></label>
+  <label>وضعیت<select id="arStatus"></select></label><label>دسته‌بندی<input id="arCat" list="arCatList" placeholder="مثلاً برنامه‌نویسی"><datalist id="arCatList"></datalist></label>
+  <div class="w"><b>موعد تحویل (شمسی)</b><div class="jsel" id="arDue" style="margin-top:4px"></div></div>
+  <label>کلمه کلیدی اصلی (سئو)<input id="arKw"></label><label>کلمات کلیدی فرعی<input id="arKw2" placeholder="با ویرگول جدا کنید"></label>
+  <label>تعداد کلمه هدف<input id="arTarget" inputmode="numeric" placeholder="مثلاً ۲۰۰۰"></label><label>کلمات نوشته‌شده تا الان<input id="arDone" inputmode="numeric"></label>
+  <label class="w">سرفصل‌ها و ساختار مقاله<textarea id="arOutline" style="min-height:90px"></textarea></label>
+  <label class="w">توضیحات سفارش و منابع<textarea id="arBrief" style="min-height:70px"></textarea></label>
+  <label class="w">بازخورد سردبیر<textarea id="arEditor" style="min-height:70px"></textarea></label>
+  <label class="w">لینک مقاله منتشرشده<input id="arUrl" dir="ltr" placeholder="https://blog.faradars.org/…"></label>
+  <div class="w"><b>تاریخ انتشار</b><div class="jsel" id="arPub" style="margin-top:4px"></div></div>
+  <label>حق‌التحریر (تومان)<input id="arFee" dir="ltr" style="text-align:right" inputmode="numeric" placeholder="۱,۲۰۰,۰۰۰"></label>
+  <div><label class="chk" style="margin-top:22px"><input type="checkbox" id="arPaid"> دریافت شد</label></div>
+  <div class="w"><b>تاریخ دریافت</b> <small class="hint">(اگر خالی بماند امروز ثبت می‌شود)</small><div class="jsel" id="arPaidAt" style="margin-top:4px"></div></div>
+  <div class="w"><b>یادآوری موعد تحویل (به تلگرام شما)</b><div id="arRem" class="bar" style="margin-top:4px"></div></div></div>
+  <p id="arErr" role="alert" style="color:var(--badink);margin:8px 0 0"></p>
+  <div class="btns" style="margin-top:12px"><button class="btn" type="submit">ذخیره</button><button class="btn ghost" type="button" id="arIcs">افزودن موعد به تقویم گوشی (.ics)</button><button class="btn ghost" type="button" id="arIncome">ثبت حق‌التحریر در بخش مالی</button><button class="btn red" type="button" id="arDel">حذف</button><button class="btn ghost" type="button" data-close>بستن</button></div></form></dialog>
 
 <dialog id="dlgOwner"><form id="fOwner"><h2 id="ownH" style="margin-top:0">عضو خانواده</h2><input type="hidden" id="ownId">
   <div class="fg"><label>نام<input id="ownName" required placeholder="مثلاً من، همسر، پدر"></label><label>رنگ<input type="color" id="ownColor" style="height:38px;padding:2px"></label>
@@ -481,10 +493,10 @@ summary{cursor:pointer;font-weight:500}
   <p class="hint" style="margin:0 0 6px">فایل فونت را آپلود کنید تا فونت همه بخش‌های پنل عوض شود. بهتر است فرمت woff2 باشد (کم‌حجم‌تر). حداکثر ۱٫۵ مگابایت.</p>
   <div class="fg"><label>فونت معمولی (woff2, woff, ttf, otf)<input type="file" id="pFontFile" accept=".woff2,.woff,.ttf,.otf"></label><label>فونت درشت (اختیاری)<input type="file" id="pFontBold" accept=".woff2,.woff,.ttf,.otf"></label>
   <div class="btns w"><button class="btn" id="pFontUp" type="button">آپلود و استفاده</button><button class="btn red" id="pFontDel" type="button">حذف فونت آپلودشده</button><span id="pFontMsg" class="hint" style="margin:0" role="status"></span></div></div>
-  <h3 style="margin:14px 0 4px;font-size:16px">ترم‌ها و موضوع‌های تدریس</h3><p class="hint" style="margin:0 0 6px">نام‌ها و رنگشان را ویرایش کنید. تغییر اینجا روی کلاس‌های قبلاً ثبت‌شده اثر نمی‌گذارد.</p><div id="pTopics" style="display:grid;gap:6px"></div><button class="mini" id="pTopicAdd" type="button" style="margin-top:8px">+ ترم/موضوع جدید</button>
-  <h3 style="margin:14px 0 4px;font-size:16px">انواع کلاس، مدت و رنگ</h3><p class="hint" style="margin:0 0 6px">نام هر نوع کلاس و مدتش را مطابق کسب‌وکار خودتان بنویسید.</p><div id="pTypes" style="display:grid;gap:6px"></div>
+  <h3 style="margin:14px 0 4px;font-size:16px">رنگ ترم‌ها (رنگ کادر کلاس)</h3><div class="fg" id="pTopics"></div>
+  <h3 style="margin:14px 0 4px;font-size:16px">رنگ نوع کلاس (برچسب کلاس)</h3><div class="fg" id="pTypes"></div>
   <h3 style="margin:14px 0 4px;font-size:16px">تگ‌های برنامه‌ریزی روزانه</h3><div id="pTags" style="display:grid;gap:8px"></div><button class="mini" id="pTagAdd" type="button" style="margin-top:8px">+ تگ جدید</button>
-  <h3 style="margin:14px 0 4px;font-size:16px">منابع درآمد (بخش مالی)</h3><div id="pSrc" style="display:grid;gap:6px"></div><button class="mini" id="pSrcAdd" type="button" style="margin-top:8px">+ منبع جدید</button>
+  <h3 style="margin:14px 0 4px;font-size:16px">رنگ منابع درآمد (بخش مالی)</h3><div class="fg" id="pSrc"></div>
   <h3 style="margin:14px 0 4px;font-size:16px">تگ‌های یادداشت‌ها</h3><div id="pNTags" style="display:grid;gap:8px"></div><button class="mini" id="pNTagAdd" type="button" style="margin-top:8px">+ تگ جدید</button>
   <div class="btns" style="margin-top:14px"><button class="btn" id="pSave" type="button">ذخیره</button><button class="btn ghost" id="pReset" type="button">بازنشانی همه</button><button class="btn ghost" type="button" data-close>بستن</button></div></dialog>
 
@@ -514,8 +526,8 @@ summary{cursor:pointer;font-weight:500}
 var C=window.SITE_CONFIG,tok=sessionStorage.getItem('tok')||'';
 var $=function(i){return document.getElementById(i)};
 var DAYS=["شنبه","یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه"],S0=16,S1=43;
-var TYPES={premium:['کلاس نیم‌ساعته',1],economy:['کلاس یک‌ساعته',2],gapino:['کلاس گروهی',2],vip:['کلاس ویژه',2],mentors:['جلسه مشاوره',2]},ST=['premium','economy','gapino','vip'];
-var TOPICS=["ترم ۱","ترم ۲","ترم ۳"];
+var TYPES={premium:['پریمیوم',1],economy:['اکونومی',2],gapino:['گپینو',2],vip:['VIP',2],mentors:['جلسه مربیان',2]},ST=['premium','economy','gapino','vip'];
+var TOPICS=["پایتون ترم ۱","پایتون ترم ۲","پایتون ترم ۳","طراحی وب ترم ۱","طراحی وب ترم ۲","اینترنت اشیا","بازی‌سازی ترم ۱","بازی‌سازی ترم ۲","شبکه و امنیت","هوش مصنوعی"];
 var JM=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
 var FD=function(s){return String(s).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
@@ -565,7 +577,7 @@ function range(date,per){
   for(var i=364;i<368;i++){var x=addd(s,i);if(jp(x).year!==p.year)break;e=x}return [s,e]}
 
 /* ---------- داده‌ها ---------- */
-var students=[],sched=[],view=(function(){try{var v=localStorage.getItem('wk-view');return v==='rows'?'rows':'all'}catch(e){return 'all'}})();
+var students=[],sched=[],view='all';
 function stu(id){return students.filter(function(s){return s.id===id})[0]}
 async function loadCore(){
   try{var r=await Promise.all([rest('students?select=*&order=id.asc'),rest('schedule?select=*&order=day.asc,slot.asc')]);students=r[0];sched=r[1];$('warn').hidden=true}
@@ -591,31 +603,18 @@ function dayEntries(d){var di=iso(addd(wkStart(),d)),L=[];
   mks.forEach(function(m){if(m.day===di&&m.status!=='cancelled')L.push({k:'m',o:m,slot:m.slot})});return L.sort(function(a,b){return a.slot-b.slot})}
 function drawWeek(){drawLegend();
   var ws=wkStart();$('wkLabel').textContent=jlabel(ws)+' تا '+jlabel(addd(ws,6))+(wkOff===0?' (این هفته)':'');
-  $('views').innerHTML='<button data-v="all" aria-pressed="'+(view==='all')+'">ستونی (ساعت‌ها در ردیف)</button><button data-v="rows" aria-pressed="'+(view==='rows')+'">افقی (روزها در ردیف)</button>'+DAYS.map(function(d,i){var n=dayEntries(i).length;return '<button data-v="'+i+'" aria-pressed="'+(view===String(i))+'">'+d+(n?' ('+FD(n)+')':'')+'</button>'}).join('');
-  var all=view==='all',rows=view==='rows',tbl=all||rows;$('sc').hidden=!tbl;$('daylist').hidden=tbl;
-  $('sc').className='sc'+(rows?' rowsmode':'');
-  if(tbl){var cover={};for(var d0=0;d0<7;d0++)dayEntries(d0).forEach(function(e){var n=durOf(e.k,e.o);for(var k=0;k<n;k++)cover[d0+'-'+(e.slot+k)]=k?'skip':e});
-    var ti=wd(today()),h;
-    if(all){h='<thead><tr><th>ساعت</th>'+DAYS.map(function(d,i){var pd=jp(addd(ws,i));return '<th'+(i===ti&&wkOff===0?' class="today"':'')+'>'+d+'<br><small>'+FD(pd.day)+' '+JM[pd.month-1]+'</small></th>'}).join('')+'</tr></thead><tbody>';
-      for(var s=S0;s<=S1;s++){h+='<tr><th>'+rng(s,1)+'</th>';
-        for(var d=0;d<7;d++){var v=cover[d+'-'+s];if(v==='skip')continue;
-          h+=v?'<td rowspan="'+Math.min(durOf(v.k,v.o),S1+1-s)+'">'+cardOf(v.k,v.o)+'</td>':'<td><button class="add" data-add="'+d+'-'+s+'">+ اضافه کردن</button></td>'}
-        h+='</tr>'}
-      h+='</tbody>'}
-    else{h='<thead><tr><th>روز</th>';for(var s2=S0;s2<=S1;s2++)h+='<th>'+rng(s2,1)+'</th>';h+='</tr></thead><tbody>';
-      for(var d2=0;d2<7;d2++){var pd2=jp(addd(ws,d2));h+='<tr'+(d2===ti&&wkOff===0?' class="today"':'')+'><th>'+DAYS[d2]+'<br><small>'+FD(pd2.day)+' '+JM[pd2.month-1]+'</small></th>';
-        for(var s3=S0;s3<=S1;s3++){var v2=cover[d2+'-'+s3];if(v2==='skip')continue;
-          h+=v2?'<td colspan="'+Math.min(durOf(v2.k,v2.o),S1+1-s3)+'">'+cardOf(v2.k,v2.o)+'</td>':'<td><button class="add" data-add="'+d2+'-'+s3+'">+</button></td>'}
-        h+='</tr>'}
-      h+='</tbody>'}
-    $('wt').innerHTML=h}
+  $('views').innerHTML='<button data-v="all" aria-pressed="'+(view==='all')+'">جدول هفته</button>'+DAYS.map(function(d,i){var n=dayEntries(i).length;return '<button data-v="'+i+'" aria-pressed="'+(view===String(i))+'">'+d+(n?' ('+FD(n)+')':'')+'</button>'}).join('');
+  var all=view==='all';$('sc').hidden=!all;$('daylist').hidden=all;
+  if(all){var cover={};for(var d0=0;d0<7;d0++)dayEntries(d0).forEach(function(e){var n=durOf(e.k,e.o);for(var k=0;k<n;k++)cover[d0+'-'+(e.slot+k)]=k?'skip':e});
+    var ti=wd(today()),h='<thead><tr><th>ساعت</th>'+DAYS.map(function(d,i){var pd=jp(addd(ws,i));return '<th'+(i===ti&&wkOff===0?' class="today"':'')+'>'+d+'<br><small>'+FD(pd.day)+' '+JM[pd.month-1]+'</small></th>'}).join('')+'</tr></thead><tbody>';
+    for(var s=S0;s<=S1;s++){h+='<tr><th>'+rng(s,1)+'</th>';
+      for(var d=0;d<7;d++){var v=cover[d+'-'+s];if(v==='skip')continue;
+        h+=v?'<td rowspan="'+Math.min(durOf(v.k,v.o),S1+1-s)+'">'+cardOf(v.k,v.o)+'</td>':'<td><button class="add" data-add="'+d+'-'+s+'">+ اضافه کردن</button></td>'}
+      h+='</tr>'}
+    $('wt').innerHTML=h+'</tbody>'}
   else{var dd=+view,E=dayEntries(dd),min=0;E.forEach(function(e){min+=durOf(e.k,e.o)*30});
     $('daylist').innerHTML='<div class="card"><b>'+DAYS[dd]+' '+jlabel(addd(ws,dd))+'</b> — '+(E.length?FD(E.length)+' مورد، '+hrs(min)+' ساعت':'برنامه‌ای ثبت نشده')+'</div>'+E.map(function(e){return '<div class="row"><div>'+rng(e.slot,durOf(e.k,e.o))+'</div>'+cardOf(e.k,e.o)+'</div>'}).join('')+'<button class="btn ghost" data-adddayv="'+dd+'">+ افزودن برای '+DAYS[dd]+'</button>'}}
-$('views').addEventListener('click',function(e){var b=e.target.closest('button');if(b){view=b.dataset.v;try{localStorage.setItem('wk-view',view==='all'||view==='rows'?view:'all')}catch(x){}drawWeek()}});
-function wkZoomSet(on){$('wkView').classList.toggle('full',on);$('wkBackdrop').hidden=!on;$('wkZoom').textContent=on?'✕ بستن بزرگ‌نمایی':'🔍 بزرگ‌نمایی';$('wkZoom').setAttribute('aria-pressed',on)}
-$('wkZoom').onclick=function(){wkZoomSet(!$('wkView').classList.contains('full'))};
-$('wkBackdrop').onclick=function(){wkZoomSet(false)};
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('wkView').classList.contains('full'))wkZoomSet(false)});
+$('views').addEventListener('click',function(e){var b=e.target.closest('button');if(b){view=b.dataset.v;drawWeek()}});
 function editEntry(b){if(b.dataset.edit)openClass(sched.filter(function(c){return String(c.id)===b.dataset.edit})[0]);else if(b.dataset.fedit)openFixed(fixed.filter(function(f){return String(f.id)===b.dataset.fedit})[0]);else if(b.dataset.medit)openMk(mkAny(b.dataset.medit))}
 $('wt').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.add){var a=b.dataset.add.split('-');openPick({day:+a[0],slot:+a[1]})}else editEntry(b)});
 $('daylist').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.adddayv)openPick({day:+b.dataset.adddayv});else editEntry(b)});
@@ -775,20 +774,17 @@ async function loadSite(){
     d.appendChild(bt);box.appendChild(d)});siteLoaded=true}catch(e){}}
 
 /* ========== تنظیمات، رنگ‌ها و فونت ========== */
-var DEFTOPIC={"ترم ۱":"#5aa9f0","ترم ۲":"#1f9461","ترم ۳":"#8a4fd8"};
+var DEFTOPIC={"پایتون ترم ۱":"#5aa9f0","پایتون ترم ۲":"#2b7de0","پایتون ترم ۳":"#1650a8","طراحی وب ترم ۱":"#4cc38a","طراحی وب ترم ۲":"#1f9461","اینترنت اشیا":"#f0a030","بازی‌سازی ترم ۱":"#b98af0","بازی‌سازی ترم ۲":"#8a4fd8","شبکه و امنیت":"#e5534b","هوش مصنوعی":"#e255a1"};
 var DEFTYPE={premium:'#b45309',economy:'#475569',gapino:'#0e7490',vip:'#be185d',mentors:'#4d7c0f'};
 var FONTS=[['Vazirmatn','وزیرمتن (پیش‌فرض)'],['Noto Sans Arabic','نوتو سنس عربی'],['Noto Naskh Arabic','نوتو نسخ'],['Noto Kufi Arabic','نوتو کوفی'],['Tahoma','تاهوما (فونت سیستم)']];
-var prefs={theme:'auto',font:'Vazirmatn',size:15.5,accent:null,topics:{},types:{},topicList:null,typeLabels:null,sourceList:null};
+var prefs={theme:'auto',font:'Vazirmatn',size:15.5,accent:null,topics:{},types:{}};
 try{Object.assign(prefs,JSON.parse(localStorage.getItem('prefs')||'{}'))}catch(e){}
 function tcol(t){return (prefs.topics&&prefs.topics[t])||DEFTOPIC[t]||'#6b7a80'}
 function ycol(k){return (prefs.types&&prefs.types[k])||DEFTYPE[k]}
 function dot(t){return t?'<span class="dotc" style="background:'+tcol(t)+'"></span>':''}
 function inkFor(h){var n=parseInt(h.slice(1),16);return (0.299*(n>>16)+0.587*((n>>8)&255)+0.114*(n&255))>150?'#10201e':'#ffffff'}
 function loadFont(f){if(f==='Vazirmatn'||f==='Tahoma'||f==='PanelCustom'||document.getElementById('fnt-'+f))return;var l=document.createElement('link');l.id='fnt-'+f;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+f.replace(/ /g,'+')+':wght@400;500;700&display=swap';document.head.appendChild(l)}
-function applyLists(){if(prefs.topicList&&prefs.topicList.length)TOPICS=prefs.topicList.slice();if(prefs.sourceList&&prefs.sourceList.length)SRC=prefs.sourceList.slice();
-  if(prefs.typeLabels)Object.keys(prefs.typeLabels).forEach(function(k){if(TYPES[k]&&prefs.typeLabels[k])TYPES[k]=[prefs.typeLabels[k].l||TYPES[k][0],prefs.typeLabels[k].d||TYPES[k][1]]})}
-applyLists();
-function applyPrefs(){var r=document.documentElement;applyLists();
+function applyPrefs(){var r=document.documentElement;
   if(prefs.theme==='light'||prefs.theme==='dark')r.dataset.theme=prefs.theme;else delete r.dataset.theme;
   var ff=prefs.font==='PanelCustom'&&!CF?'Vazirmatn':prefs.font;loadFont(ff);r.style.setProperty('--font','"'+ff+'"'+(ff==='Vazirmatn'?'':',"Vazirmatn"'));r.style.setProperty('--fs',prefs.size+'px');
   if(prefs.accent){r.style.setProperty('--accent',prefs.accent);r.style.setProperty('--accent-ink',inkFor(prefs.accent))}else{r.style.removeProperty('--accent');r.style.removeProperty('--accent-ink')}
@@ -798,7 +794,8 @@ function redrawColors(){drawWeek();if(!$('t-cal').hidden)drawCal();if(!$('t-stu'
 function drawLegend(){$('legend').innerHTML='<span>ترم‌ها:</span>'+TOPICS.map(function(t){return '<span>'+dot(t)+t+'</span>'}).join('')+'<span style="margin-inline-start:8px">نوع کلاس:</span>'+Object.keys(TYPES).map(function(k){return '<span class="badge" style="background:var(--ty-'+k+')">'+TYPES[k][0]+'</span>'}).join('')+'<span style="margin-inline-start:8px">راهنما:</span><span><span class="dotc" style="background:#6b7a80;opacity:.6"></span>برنامه ثابت شخصی</span><span><span class="dotc" style="outline:2px dashed #6b7a80;outline-offset:-1px"></span>جبرانی (کادر خط‌چین)</span>'}
 function openSet(){
   $('pTheme').value=prefs.theme;$('pFont').innerHTML=opts(FONTS.concat(CF?[['PanelCustom','فونت آپلودشده: '+CF.name]]:[]),prefs.font);$('pFontMsg').textContent='';$('pCountEx').checked=prefs.countExcused!==false;$('pSize').value=String(prefs.size);$('pAccent').value=prefs.accent||'#0f6b63';
-drawTopicSet();drawTypeSet();
+  $('pTopics').innerHTML=TOPICS.map(function(t,i){return '<label class="clr"><input type="color" data-pt="'+i+'" value="'+tcol(t)+'"><span>'+t+'</span></label>'}).join('');
+  $('pTypes').innerHTML=Object.keys(TYPES).map(function(k){return '<label class="clr"><input type="color" data-py="'+k+'" value="'+ycol(k)+'"><span>'+TYPES[k][0]+'</span></label>'}).join('');
   drawTagSet();drawNTagSet();drawSrcSet();$('dlgSet').showModal()}
 $('openSet').onclick=openSet;
 $('pTheme').onchange=function(){prefs.theme=this.value;applyPrefs()};
@@ -813,7 +810,7 @@ async function savePrefs(){try{localStorage.setItem('prefs',JSON.stringify(prefs
   try{await rest('settings',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({key:'prefs',value:prefs})});toast('تنظیمات ذخیره شد')}
   catch(e){toast('روی همین دستگاه ذخیره شد؛ برای همگام‌سازی supabase-admin2.sql را اجرا کنید')}}
 $('pSave').onclick=async function(){await savePrefs();$('dlgSet').close()};
-$('pReset').onclick=function(){if(!confirm('همه تنظیمات به حالت پیش‌فرض برگردد؟'))return;prefs={theme:'auto',font:'Vazirmatn',size:15.5,accent:null,topics:{},types:{},topicList:null,typeLabels:null,sourceList:null};TOPICS=["ترم ۱","ترم ۲","ترم ۳"];SRC=['کلاس خصوصی','دوره آنلاین','تدریس گروهی','سایر'];applyPrefs();redrawColors();openSet()};
+$('pReset').onclick=function(){if(!confirm('همه تنظیمات به حالت پیش‌فرض برگردد؟'))return;prefs={theme:'auto',font:'Vazirmatn',size:15.5,accent:null,topics:{},types:{}};applyPrefs();redrawColors();openSet()};
 async function loadPrefsRemote(){try{var r=await rest('settings?select=value&key=eq.prefs');if(r&&r[0]){Object.assign(prefs,r[0].value);try{localStorage.setItem('prefs',JSON.stringify(prefs))}catch(e){}applyPrefs();redrawColors()}}catch(e){}}
 
 /* ========== برنامه‌ریزی روزانه ========== */
@@ -877,18 +874,7 @@ $('tDel').onclick=async function(){if(!confirm('این برنامه حذف شو�
 function drawTagSet(){$('pTags').innerHTML=tagList().map(function(t,i){return '<div class="clr"><input type="color" data-tg="'+i+'" value="'+t.c+'"><input data-tn="'+i+'" value="'+esc(t.n)+'" style="flex:1" aria-label="نام تگ"><button class="mini" type="button" data-td="'+i+'" style="background:var(--badink);color:#fff">حذف</button></div>'}).join('')}
 $('dlgSet').addEventListener('input',function(e){var t=e.target;
   if(t.dataset.tg!==undefined){ensureTags();prefs.tags[+t.dataset.tg].c=t.value;if(!$('t-cal').hidden)drawCal()}
-  if(t.dataset.tn!==undefined){ensureTags();prefs.tags[+t.dataset.tn].n=t.value}
-  if(t.dataset.pt!==undefined){prefs.topics=prefs.topics||{};prefs.topics[TOPICS[+t.dataset.pt]]=t.value;applyPrefs();redrawColors()}
-  if(t.dataset.ptn!==undefined){TOPICS[+t.dataset.ptn]=t.value||'بدون نام';prefs.topicList=TOPICS.slice()}
-  if(t.dataset.py!==undefined){prefs.types=prefs.types||{};prefs.types[t.dataset.py]=t.value;applyPrefs();redrawColors()}
-  if(t.dataset.pyl!==undefined){var k1=t.dataset.pyl;prefs.typeLabels=prefs.typeLabels||{};prefs.typeLabels[k1]=prefs.typeLabels[k1]||{};prefs.typeLabels[k1].l=t.value||TYPES[k1][0];TYPES[k1][0]=prefs.typeLabels[k1].l;redrawColors()}
-  if(t.dataset.ps!==undefined){prefs.srcColors=prefs.srcColors||{};prefs.srcColors[t.dataset.ps]=t.value;if(!$('t-fin').hidden)drawFin()}
-  if(t.dataset.psn!==undefined){SRC[+t.dataset.psn]=t.value||'بدون نام';prefs.sourceList=SRC.slice()}});
-$('dlgSet').addEventListener('change',function(e){var t=e.target;if(t.dataset.pyd===undefined)return;var k2=t.dataset.pyd;prefs.typeLabels=prefs.typeLabels||{};prefs.typeLabels[k2]=prefs.typeLabels[k2]||{};prefs.typeLabels[k2].d=+t.value;TYPES[k2][1]=+t.value;redrawColors()});
-$('pTopicAdd').onclick=function(){TOPICS.push('ترم جدید');prefs.topicList=TOPICS.slice();drawTopicSet()};
-$('pSrcAdd').onclick=function(){SRC.push('منبع جدید');prefs.sourceList=SRC.slice();drawSrcSet()};
-$('dlgSet').addEventListener('click',function(e){var b=e.target.closest('button[data-ptd]');if(b){if(TOPICS.length<=1){toast('حداقل یک ترم لازم است',1);return}TOPICS.splice(+b.dataset.ptd,1);prefs.topicList=TOPICS.slice();drawTopicSet()}
-  var b2=e.target.closest('button[data-psd]');if(b2){if(SRC.length<=1){toast('حداقل یک منبع لازم است',1);return}SRC.splice(+b2.dataset.psd,1);prefs.sourceList=SRC.slice();drawSrcSet()}});
+  if(t.dataset.tn!==undefined){ensureTags();prefs.tags[+t.dataset.tn].n=t.value}});
 $('dlgSet').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
   if(b.dataset.td!==undefined){ensureTags();prefs.tags.splice(+b.dataset.td,1);drawTagSet()}
   if(b.id==='pTagAdd'){ensureTags();prefs.tags.push({n:'تگ جدید',c:TAGPAL[prefs.tags.length%TAGPAL.length]});drawTagSet()}});
@@ -1155,21 +1141,46 @@ function drawNTagSet(){ensureNT();$('pNTags').innerHTML=prefs.ntags.map(function
 $('dlgSet').addEventListener('input',function(e){var t=e.target;if(t.dataset.nt!==undefined){ensureNT();prefs.ntags[+t.dataset.nt].c=t.value;if(!$('t-notes').hidden)drawNotes()}if(t.dataset.nn!==undefined){ensureNT();prefs.ntags[+t.dataset.nn].n=t.value}});
 $('dlgSet').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.ntd!==undefined){ensureNT();prefs.ntags.splice(+b.dataset.ntd,1);drawNTagSet()}if(b.id==='pNTagAdd'){ensureNT();prefs.ntags.push({n:'تگ جدید',c:TAGPAL[prefs.ntags.length%TAGPAL.length]});drawNTagSet()}});
 
+/* ========== هوش مصنوعی ========== */
+var chat=[],TPL=['یک طرح درس ۶۰ دقیقه‌ای برای ترم «…» بنویس. شامل هدف جلسه، مراحل زمان‌بندی‌شده، مثال و تمرین پایانی.','برای ترم «…» یک پروژه کوچک و جذاب همراه با مراحل انجام و معیار ارزیابی پیشنهاد بده.','بر اساس اطلاعات زیر، یک بازخورد مثبت و سازنده برای دانش‌آموز و یک پیام کوتاه برای والدین بنویس.','برای یک مقاله آموزشی درباره «…» ۵ ایده عنوان و سرفصل پیشنهاد بده.'];
+$('aiSys').value=localStorage.getItem('aiSys')||'تو دستیار یک مدرس برنامه‌نویسی برای کودکان و نوجوانان هستی. فارسی، ساده و کاربردی پاسخ بده.';
+$('aiSys').oninput=function(){try{localStorage.setItem('aiSys',this.value)}catch(e){}};
+$('aiTpl').onchange=function(){if(this.value!==''){$('aiIn').value=TPL[+this.value];this.value='';$('aiIn').focus()}};
+function fillAiStu(){$('aiStu').innerHTML='<option value="">دانش‌آموز…</option>'+opts(students.filter(function(s){return s.active}).map(function(s){return [s.id,s.name]}),'')}
+$('aiAddStu').onclick=function(){var s=stu(+$('aiStu').value);if(!s)return;
+  var L=['نام: '+s.name,s.term&&'ترم: '+s.term,s.age&&'سن: '+s.age,s.grade&&'پایه: '+s.grade,s.interests&&'علایق: '+s.interests,s.strengths&&'نقاط قوت: '+s.strengths,s.weaknesses&&'نقاط ضعف: '+s.weaknesses,s.concerns&&'دغدغه‌ها: '+s.concerns,s.last_session&&'وضعیت جلسه قبلی: '+s.last_session].filter(Boolean);
+  $('aiIn').value=($('aiIn').value?$('aiIn').value+'\n\n':'')+'اطلاعات دانش‌آموز:\n'+L.join('\n')};
+function drawChat(){$('chatbox').innerHTML=chat.map(function(m,i){return '<div class="bub '+m.role+'"><div class="who">'+(m.role==='user'?'شما':'هوش مصنوعی')+'</div><div class="txt"></div>'+(m.role==='assistant'?'<div class="btns" style="margin-top:6px"><button class="mini" data-cpy="'+i+'">کپی</button><button class="mini" data-sv="'+i+'">ذخیره در یادداشت‌ها</button></div>':'')+'</div>'}).join('');
+  document.querySelectorAll('#chatbox .txt').forEach(function(e,i){e.textContent=chat[i].text});$('chatbox').scrollTop=1e6}
+$('chatbox').addEventListener('click',async function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.cpy){try{await navigator.clipboard.writeText(chat[+b.dataset.cpy].text);toast('کپی شد')}catch(x){}}
+  if(b.dataset.sv){try{await post('notes',{title:'پاسخ هوش مصنوعی',body:chat[+b.dataset.sv].text});toast('در یادداشت‌ها ذخیره شد')}catch(x){toast('ذخیره نشد',1)}}});
+async function sendAI(){var t=$('aiIn').value.trim();if(!t)return;
+  chat.push({role:'user',text:t});$('aiIn').value='';drawChat();$('aiBusy').hidden=false;$('aiSend').disabled=true;$('aiErr').hidden=true;
+  try{var r=await fetch(C.url+'/functions/v1/ai-chat',{method:'POST',headers:{apikey:C.key,Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify({system:$('aiSys').value,messages:chat.map(function(m){return {role:m.role,content:m.text}})})});
+    if(r.status===404)throw new Error('nofn');
+    var j=await r.json().catch(function(){return {}});if(!r.ok||j.error)throw new Error(j.error||('http '+r.status));
+    chat.push({role:'assistant',text:j.text||''})}
+  catch(e){chat.pop();$('aiIn').value=t;$('aiErr').hidden=false;
+    $('aiErr').textContent=e.message==='nofn'?'تابع ai-chat هنوز در Supabase ساخته نشده است. مراحل در فایل ai-setup.md توضیح داده شده است.':'ارسال نشد: '+e.message}
+  $('aiBusy').hidden=true;$('aiSend').disabled=false;drawChat()}
+$('aiSend').onclick=sendAI;$('aiIn').addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))sendAI()});
+$('aiClear').onclick=function(){chat=[];drawChat();$('aiErr').hidden=true};
+
 /* ========== مالی ========== */
-var inc=[],fEdit=null,SRC=['کلاس خصوصی','دوره آنلاین','تدریس گروهی','سایر'],jc={};
+var inc=[],fEdit=null,SRC=['یاسان','فرادرس','کلاس خصوصی','مجله فرادرس','سایر'],jc={};
 function jpi(k){return jc[k]||(jc[k]=jp(new Date(k+'T00:00:00Z')))}
 function ND(s){return String(s).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)}).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/\D/g,'')}
 function money(n){return FD(Math.round(n).toLocaleString('en-US'))}
 function niceMax(m){var p=Math.pow(10,Math.floor(Math.log10(m))),f=m/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p}
 function bars(labels,series,unit,suf){
-  var two=labels.some(function(l){return String(l).indexOf('|')>-1}),W=720,H=250,pl=40,pr=8,pt=14,pb=two?44:30,iw=W-pl-pr,ih=H-pt-pb,n=labels.length,sw=iw/n,lw=Math.max.apply(null,labels.map(function(l){return String(l).split('|')[0].length}))*6.6+4,skip=Math.max(1,Math.ceil(lw/sw)),mx=0;
+  var W=720,H=250,pl=40,pr=8,pt=14,pb=30,iw=W-pl-pr,ih=H-pt-pb,n=labels.length,sw=iw/n,mx=0;
   series.forEach(function(q){q.v.forEach(function(x){if(x>mx)mx=x})});var top=niceMax(mx||unit);
   var h='<svg viewBox="0 0 '+W+' '+H+'" role="img" style="width:100%;min-width:560px;height:auto">';
   for(var i=0;i<=4;i++){var y=pt+ih-ih*i/4;h+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)"/><text x="'+(pl-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="var(--muted)">'+FD(+(top*i/4/unit).toFixed(unit===1&&top>=4?0:1))+'</text>'}
   var bw=Math.min(26,sw/(series.length+.6));
-  labels.forEach(function(lb,i){var cx=W-pr-sw*(i+.5),pp=String(lb).split('|'),tip=pp.join(' ');
-    if(i%skip===0||pp[1])h+='<text x="'+cx+'" y="'+(two?H-24:H-10)+'" text-anchor="middle" font-size="11" fill="var(--muted)">'+pp[0]+'</text>'+(pp[1]?'<text x="'+cx+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">'+pp[1]+'</text>':'');
-    series.forEach(function(q,k){var v=q.v[i],bh=ih*v/top,x=cx+bw*series.length/2-(k+1)*bw+1;h+='<rect x="'+x+'" y="'+(pt+ih-bh)+'" width="'+(bw-2)+'" height="'+(v?Math.max(bh,1):0)+'" rx="3" fill="'+q.c+'"><title>'+q.n+' — '+tip+': '+money(v)+(suf===undefined?' تومان':suf)+'</title></rect>'})});
+  labels.forEach(function(lb,i){var cx=W-pr-sw*(i+.5);h+='<text x="'+cx+'" y="'+(H-10)+'" text-anchor="middle" font-size="11" fill="var(--muted)">'+lb+'</text>';
+    series.forEach(function(q,k){var v=q.v[i],bh=ih*v/top,x=cx+bw*series.length/2-(k+1)*bw+1;h+='<rect x="'+x+'" y="'+(pt+ih-bh)+'" width="'+(bw-2)+'" height="'+(v?Math.max(bh,1):0)+'" rx="3" fill="'+q.c+'"><title>'+q.n+' — '+lb+': '+money(v)+(suf===undefined?' تومان':suf)+'</title></rect>'})});
   return h+'</svg>'}
 async function loadFin(){try{inc=await rest('income?select=*&order=day.asc&limit=5000');$('finwarn').hidden=true}catch(e){inc=[];if(e.message!=='auth')$('finwarn').hidden=false}drawFin()}
 function drawFin(){
@@ -1474,6 +1485,90 @@ $('lGallery').addEventListener('click',async function(e){var b=e.target.closest(
     $('imgBig').src=r[0].data;$('imgCap').textContent=l?imgLabel(r[0],l):(r[0].caption||'');$('imgDl').href=r[0].data;$('dlgImg').showModal()}catch(x){toast('باز نشد',1)}});
 $('imgDel').onclick=async function(){if(!curImg||!confirm('این تصویر حذف شود؟'))return;try{await del('learning_images','id=eq.'+curImg.id);$('dlgImg').close();await loadLImgs($('lId').value)}catch(x){toast('حذف نشد',1)}};
 
+/* ========== مقالات مجله فرادرس ========== */
+var arts=[],arFil='all',arSortK='due',
+  STS=[['idea','ایده'],['writing','در حال نوشتن'],['submitted','تحویل‌شده'],['revision','نیاز به اصلاح'],['published','منتشر شد']],
+  STC={idea:'#6b7a80',writing:'#2b7de0',submitted:'#8a4fd8',revision:'#e5534b',published:'#1f9461'},
+  ARCAT=['برنامه‌نویسی','شبکه','هوش مصنوعی','وب','پایگاه داده','امنیت','سایر'],
+  AR_OFF=[['d3','۳ روز قبل (۹:۰۰)'],['d1','۱ روز قبل (۹:۰۰)'],['d0','صبح روز تحویل (۸:۰۰)']],
+  AR_NEXT={idea:['writing','شروع نوشتن'],writing:['submitted','تحویل شد'],revision:['submitted','تحویل مجدد'],submitted:['published','منتشر شد']};
+function stLabel(k){return (STS.filter(function(x){return x[0]===k})[0]||[])[1]||k}
+function arOpen(a){return a.status==='idea'||a.status==='writing'||a.status==='revision'}
+function arDays(a){return a.deadline?Math.round((new Date(a.deadline+'T00:00:00Z')-today())/864e5):null}
+function arDueText(a){var n=arDays(a);if(n===null)return 'بدون موعد تحویل';return jlabel(new Date(a.deadline+'T00:00:00Z'))+' — '+(n===0?'امروز':n>0?FD(n)+' روز دیگر':FD(-n)+' روز گذشته')}
+function arPct(a){return a.target_words>0?Math.min(100,Math.round((a.words_done||0)*100/a.target_words)):0}
+async function loadArticles(){
+  try{arts=await rest('articles?select=*&order=id.desc&limit=1000');$('warn8').hidden=true}catch(e){if(e.message!=='auth')$('warn8').hidden=false}
+  drawArts();artCheck()}
+function drawArts(){
+  var q=$('arQ').value.trim(),n={all:arts.length};STS.forEach(function(x){n[x[0]]=arts.filter(function(a){return a.status===x[0]}).length});
+  $('arFilter').innerHTML=[['all','همه']].concat(STS).map(function(x){return '<button data-f="'+x[0]+'" aria-pressed="'+(arFil===x[0])+'">'+x[1]+' ('+FD(n[x[0]]||0)+')</button>'}).join('');
+  var open=arts.filter(arOpen),od=open.filter(function(a){var d=arDays(a);return d!==null&&d<0}).length,wk=open.filter(function(a){var d=arDays(a);return d!==null&&d>=0&&d<=7}).length,
+    unpaid=arts.filter(function(a){return a.fee&&!a.paid&&(a.status==='submitted'||a.status==='published')}).reduce(function(s,a){return s+a.fee},0);
+  $('arKpi').innerHTML='<div class="kpi"><b>'+FD(arts.length)+'</b><span>کل مقالات</span></div><div class="kpi"><b>'+FD(open.length)+'</b><span>در جریان</span></div><div class="kpi"><b style="color:'+(od?'var(--badink)':'inherit')+'">'+FD(od)+'</b><span>موعد گذشته</span></div><div class="kpi"><b>'+FD(wk)+'</b><span>موعد تا ۷ روز آینده</span></div><div class="kpi"><b>'+FD(n.published||0)+'</b><span>منتشر شده</span></div><div class="kpi"><b>'+money(unpaid)+'</b><span>حق‌التحریر دریافت‌نشده (تومان)</span></div>';
+  var L=arts.filter(function(a){return (arFil==='all'||a.status===arFil)&&(!q||((a.title||'')+' '+(a.keyword||'')+' '+(a.keywords2||'')).indexOf(q)>-1)});
+  var so={idea:0,writing:1,revision:2,submitted:3,published:4};
+  if(arSortK==='due')L.sort(function(a,b){var x=arOpen(a)&&a.deadline?new Date(a.deadline).getTime():9e15,y=arOpen(b)&&b.deadline?new Date(b.deadline).getTime():9e15;return x-y||b.id-a.id});
+  else if(arSortK==='status')L.sort(function(a,b){return so[a.status]-so[b.status]||b.id-a.id});
+  $('arList').innerHTML=L.map(function(a){var d=arDays(a),late=arOpen(a)&&d!==null&&d<0,soon=arOpen(a)&&d!==null&&d>=0&&d<=2,nx=AR_NEXT[a.status],p=arPct(a);
+    return '<div class="lcard" data-ar="'+a.id+'" tabindex="0" role="button" style="--c:'+STC[a.status]+'"><span class="badge" style="background:var(--c)">'+stLabel(a.status)+'</span><b>'+esc(a.title)+'</b>'+
+      '<small class="hint" style="margin:0">'+(a.category?esc(a.category)+' · ':'')+(a.keyword?'🔑 '+esc(a.keyword):'')+'</small>'+
+      '<span class="due'+(late?' bad':'')+'"'+(soon?' style="color:var(--badink)"':'')+'>📅 '+arDueText(a)+'</span>'+
+      (a.target_words?'<div class="pb"><i style="width:'+p+'%"></i></div><small>'+FD(a.words_done||0)+' از '+FD(a.target_words)+' کلمه — '+FD(p)+'٪</small>':'')+
+      (a.fee?'<small>حق‌التحریر: '+money(a.fee)+' تومان — '+(a.paid?'دریافت شد ✓':'دریافت نشده')+'</small>':'')+
+      '<div class="btns"><button class="mini" data-ae="'+a.id+'">ویرایش</button>'+(nx?'<button class="mini" style="background:var(--okink);color:var(--okbg)" data-arn="'+a.id+'">'+nx[1]+'</button>':'')+(a.article_url?'<a class="mini" href="'+esc(a.article_url)+'" target="_blank" rel="noopener">لینک مقاله</a>':'')+'</div></div>'}).join('')||'<p class="hint">مقاله‌ای نیست. با «+ مقاله جدید» شروع کنید.</p>'}
+$('arQ').oninput=drawArts;$('arSort').onchange=function(){arSortK=this.value;drawArts()};
+$('arFilter').addEventListener('click',function(e){var b=e.target.closest('button');if(b){arFil=b.dataset.f;drawArts()}});
+$('addArt').onclick=function(){openArt()};
+function artById(id){return arts.filter(function(a){return String(a.id)===String(id)})[0]}
+$('arList').addEventListener('click',async function(e){
+  var nb=e.target.closest('button[data-arn]');
+  if(nb){var a=artById(nb.dataset.arn),nx=a&&AR_NEXT[a.status];if(!nx)return;var o={status:nx[0],updated_at:new Date().toISOString()};if(nx[0]==='published'&&!a.publish_date)o.publish_date=iso(today());
+    try{await patch('articles','id=eq.'+a.id,o);if(nx[0]!=='writing'){try{await del('reminders','article_id=eq.'+a.id)}catch(x){}}await loadArticles();toast('وضعیت: '+nx[1])}catch(x){toast('انجام نشد',1)}return}
+  if(e.target.closest('a'))return;
+  var c=e.target.closest('[data-ar]');if(c)openArt(artById(c.dataset.ar))});
+$('arList').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.dataset.ar)openArt(artById(e.target.dataset.ar))});
+function moneyIn(el){var v=el.value,pos=el.selectionStart,db=ND(v.slice(0,pos)).length,n=ND(v).replace(/^0+/,''),f=n?money(+n):'';el.value=f;var c=0,np=0;for(;np<f.length&&c<db;np++)if(/[۰-۹]/.test(f[np]))c++;try{el.setSelectionRange(np,np)}catch(x){}}
+$('arFee').oninput=function(){moneyIn(this)};
+function artOffsets(due){var y=due.getUTCFullYear(),m=due.getUTCMonth(),d=due.getUTCDate();return {d3:new Date(y,m,d-3,9,0),d1:new Date(y,m,d-1,9,0),d0:new Date(y,m,d,8,0)}}
+function openArt(a){
+  var cy=jp(today()).year;a=a||{id:'',title:'',status:'idea',category:'',keyword:'',keywords2:'',deadline:null,target_words:'',words_done:0,outline:'',brief:'',editor_note:'',article_url:'',publish_date:null,fee:'',paid:false,paid_at:null,income_id:null};
+  $('arId').value=a.id||'';$('arTitle').value=a.title;$('arStatus').innerHTML=opts(STS,a.status);$('arCat').value=a.category||'';$('arCatList').innerHTML=ARCAT.map(function(x){return '<option value="'+esc(x)+'">'}).join('');
+  $('arKw').value=a.keyword||'';$('arKw2').value=a.keywords2||'';
+  jselOpt('arDue',a.deadline?new Date(a.deadline+'T00:00:00Z'):null,cy-1,cy+2);jselOpt('arPub',a.publish_date?new Date(a.publish_date+'T00:00:00Z'):null,cy-3,cy+1);jselOpt('arPaidAt',a.paid_at?new Date(a.paid_at+'T00:00:00Z'):null,cy-3,cy+1);
+  $('arTarget').value=a.target_words||'';$('arDone').value=a.words_done||0;$('arOutline').value=a.outline||'';$('arBrief').value=a.brief||'';$('arEditor').value=a.editor_note||'';$('arUrl').value=a.article_url||'';
+  $('arFee').value=a.fee?money(a.fee):'';$('arPaid').checked=!!a.paid;
+  var on=new Set(a.id?[]:['d1','d0']);
+  $('arRem').innerHTML=AR_OFF.map(function(o){return '<label class="chk"><input type="checkbox" data-ro="'+o[0]+'"'+(on.has(o[0])?' checked':'')+'> '+o[1]+'</label>'}).join('');
+  if(a.id)rest('reminders?select=label&article_id=eq.'+a.id).then(function(r){var s=new Set(r.map(function(x){return x.label}));document.querySelectorAll('#arRem input').forEach(function(i){i.checked=s.has(i.dataset.ro)})}).catch(function(){});
+  var can=a.id&&a.paid&&a.fee&&!a.income_id;$('arIncome').disabled=!can;$('arIncome').textContent=a.income_id?'در بخش مالی ثبت شده ✓':'ثبت حق‌التحریر در بخش مالی';
+  $('arDel').hidden=!a.id;$('arErr').textContent='';$('arH').textContent=a.id?'ویرایش مقاله':'مقاله جدید';$('dlgArt').showModal()}
+$('fArt').addEventListener('submit',async function(e){e.preventDefault();
+  var id=$('arId').value,due=jgetOpt('arDue'),pub=jgetOpt('arPub'),pa=jgetOpt('arPaidAt'),paid=$('arPaid').checked;
+  var o={title:$('arTitle').value.trim(),status:$('arStatus').value,category:$('arCat').value.trim()||null,keyword:$('arKw').value.trim()||null,keywords2:$('arKw2').value.trim()||null,
+    deadline:due?iso(due):null,target_words:+ND($('arTarget').value)||null,words_done:+ND($('arDone').value)||0,outline:$('arOutline').value||null,brief:$('arBrief').value||null,editor_note:$('arEditor').value||null,
+    article_url:$('arUrl').value.trim()||null,publish_date:pub?iso(pub):null,fee:+ND($('arFee').value)||null,paid:paid,paid_at:paid?(pa?iso(pa):iso(today())):null,updated_at:new Date().toISOString()};
+  if(!o.title){$('arErr').textContent='عنوان را بنویسید.';return}
+  try{var nid;if(id){await patch('articles','id=eq.'+id,o);nid=id}else{var x=await post('articles',o);nid=x[0].id}
+    await del('reminders','article_id=eq.'+nid);var skipped=0;
+    if(due&&(o.status==='idea'||o.status==='writing'||o.status==='revision')){var of=artOffsets(due),all=[];document.querySelectorAll('#arRem input:checked').forEach(function(c){all.push({label:c.dataset.ro,t:of[c.dataset.ro]})});
+      var rows=all.filter(function(f){return f.t.getTime()>Date.now()}).map(function(f){return {article_id:+nid,fire_at:f.t.toISOString(),label:f.label}});skipped=all.length-rows.length;
+      if(rows.length)await rest('reminders',{method:'POST',body:JSON.stringify(rows),headers:{Prefer:'return=minimal'}})}
+    $('dlgArt').close();await loadArticles();toast(skipped?'ذخیره شد؛ '+FD(skipped)+' یادآوری چون زمانش گذشته بود ثبت نشد':'ذخیره شد')}
+  catch(x){$('arErr').textContent='ذخیره نشد؛ آیا supabase-admin8.sql اجرا شده است؟'}});
+$('arDel').onclick=async function(){if(!confirm('این مقاله حذف شود؟'))return;try{await del('articles','id=eq.'+$('arId').value);$('dlgArt').close();await loadArticles();toast('حذف شد')}catch(x){toast('حذف نشد',1)}};
+$('arIncome').onclick=async function(){var a=artById($('arId').value);if(!a||!a.paid||!a.fee||a.income_id)return;
+  try{var r=await post('income',{day:a.paid_at||iso(today()),amount:a.fee,source:'مجله فرادرس',note:'مقاله: '+a.title});await patch('articles','id=eq.'+a.id,{income_id:r[0].id});$('arIncome').disabled=true;$('arIncome').textContent='در بخش مالی ثبت شده ✓';await loadArticles();toast('در بخش مالی ثبت شد')}
+  catch(x){toast('ثبت نشد؛ آیا supabase-admin2.sql اجرا شده است؟',1)}};
+$('arIcs').onclick=function(){var due=jgetOpt('arDue');if(!due){$('arErr').textContent='اول موعد تحویل را مشخص کنید.';return}
+  var ymd=iso(due).replace(/-/g,''),end=iso(addd(due,1)).replace(/-/g,''),title=($('arTitle').value.trim()||'مقاله')+' (موعد تحویل)';
+  var al={d3:'-P2DT15H',d1:'-PT15H',d0:'PT8H'},L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//panel//FA','BEGIN:VEVENT','UID:article-'+($('arId').value||Date.now())+'@panel','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),'DTSTART;VALUE=DATE:'+ymd,'DTEND;VALUE=DATE:'+end,'SUMMARY:'+icsEsc(title)];
+  document.querySelectorAll('#arRem input:checked').forEach(function(c){L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(title),'TRIGGER:'+al[c.dataset.ro],'END:VALARM')});
+  L.push('END:VEVENT','END:VCALENDAR');var u=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='article-deadline.ics';a.click();setTimeout(function(){URL.revokeObjectURL(u)},1000)};
+function artCheck(){var L=arts.filter(function(a){var d=arDays(a);return arOpen(a)&&d!==null&&d<=3}).sort(function(a,b){return arDays(a)-arDays(b)});
+  $('artBanner').hidden=!L.length;$('artBanner').innerHTML=L.length?'📝 موعد تحویل مقاله: '+L.slice(0,4).map(function(a){var d=arDays(a);return '<b>'+esc(a.title)+'</b> ('+(d<0?FD(-d)+' روز گذشته':d===0?'امروز':FD(d)+' روز دیگر')+') <button class="mini" data-ab="'+a.id+'">باز کردن</button>'}).join(' ، ')+(L.length>4?' و '+FD(L.length-4)+' مورد دیگر':''):''}
+$('artBanner').addEventListener('click',function(e){var b=e.target.closest('button[data-ab]');if(b){showTab('art');openArt(artById(b.dataset.ab))}});
+
 /* ========== سرمایه‌گذاری ========== */
 var owners=[],assets=[],lots=[],snaps=[],invScope='all',invTimer=null,afterAsset=false,
   CLS={stock:['سهام','#2b7de0'],gold:['طلا و سکه','#c79a12'],fixed:['درآمد ثابت','#1f9461'],other:['سایر (نقد، ارز…)','#6b7a80']},
@@ -1689,7 +1784,7 @@ $('rPrev').onclick=function(){jset('rDate',shiftDate(jget('rDate')||today(),per,
 $('pCountEx').onchange=function(){prefs.countExcused=this.checked};
 
 /* ========== رنگ منابع درآمد (مالی) ========== */
-var DEFSRC={'کلاس خصوصی':'#1f9461','دوره آنلاین':'#2b7de0','تدریس گروهی':'#8a4fd8','سایر':'#6b7a80'},SPAL=['#e5534b','#14b8a6','#c79a12','#e255a1','#6366f1','#84cc16'];
+var DEFSRC={'یاسان':'#2b7de0','فرادرس':'#e07b2b','کلاس خصوصی':'#1f9461','مجله فرادرس':'#8a4fd8','سایر':'#6b7a80'},SPAL=['#e5534b','#14b8a6','#c79a12','#e255a1','#6366f1','#84cc16'];
 function srcColor(k){if(prefs.srcColors&&prefs.srcColors[k])return prefs.srcColors[k];if(DEFSRC[k])return DEFSRC[k];var h=0;String(k).split('').forEach(function(c){h+=c.charCodeAt(0)});return SPAL[h%SPAL.length]}
 function fSrcPaint(){var e=$('fSrc');e.style.borderInlineStart='6px solid '+srcColor(e.value)}
 $('fSrc').addEventListener('change',fSrcPaint);
@@ -1703,9 +1798,7 @@ function drawStackMS(cur){var by={};inc.forEach(function(x){var p=jpi(x.day);if(
   var ks=Object.keys(by).sort(function(a,b){var s=function(k){return by[k].reduce(function(x,y){return x+y},0)};return s(b)-s(a)});
   $('chSL').innerHTML=ks.map(function(k){return '<span><span class="dotc" style="background:'+srcColor(k)+'"></span>'+esc(k)+'</span>'}).join('');
   $('chMS').innerHTML=ks.length?stackBars(JM,ks.map(function(k){return {n:k,c:srcColor(k),v:by[k]}}),1e6):'<p class="hint">واریزی‌ای برای این سال ثبت نشده است.</p>'}
-function drawTopicSet(){$('pTopics').innerHTML=TOPICS.map(function(t,i){return '<div class="clr"><input type="color" data-pt="'+i+'" value="'+tcol(t)+'"><input data-ptn="'+i+'" value="'+esc(t)+'" style="flex:1" aria-label="نام ترم"><button class="mini" type="button" data-ptd="'+i+'" style="background:var(--badink);color:#fff">حذف</button></div>'}).join('')||'<p class="hint">فهرست خالی است.</p>'}
-function drawTypeSet(){$('pTypes').innerHTML=Object.keys(TYPES).map(function(k){return '<div class="clr"><input type="color" data-py="'+k+'" value="'+ycol(k)+'"><input data-pyl="'+k+'" value="'+esc(TYPES[k][0])+'" style="flex:1" aria-label="نام نوع کلاس"><select data-pyd="'+k+'" aria-label="مدت"><option value="1"'+(TYPES[k][1]===1?' selected':'')+'>۳۰ دقیقه</option><option value="2"'+(TYPES[k][1]===2?' selected':'')+'>۶۰ دقیقه</option><option value="3"'+(TYPES[k][1]===3?' selected':'')+'>۹۰ دقیقه</option></select></div>'}).join('')}
-function drawSrcSet(){$('pSrc').innerHTML=SRC.map(function(k,i){return '<div class="clr"><input type="color" data-ps="'+esc(k)+'" value="'+srcColor(k)+'"><input data-psn="'+i+'" value="'+esc(k)+'" style="flex:1" aria-label="نام منبع"><button class="mini" type="button" data-psd="'+i+'" style="background:var(--badink);color:#fff">حذف</button></div>'}).join('')||'<p class="hint">فهرست خالی است.</p>'}
+function drawSrcSet(){$('pSrc').innerHTML=SRC.map(function(k){return '<label class="clr"><input type="color" data-ps="'+esc(k)+'" value="'+srcColor(k)+'"><span>'+esc(k)+'</span></label>'}).join('')}
 $('dlgSet').addEventListener('input',function(e){var t=e.target;if(t.dataset.ps){prefs.srcColors=prefs.srcColors||{};prefs.srcColors[t.dataset.ps]=t.value;if(!$('t-fin').hidden)drawFin();fSrcPaint()}});
 
 /* ========== مدیریت وام و اقساط ========== */
@@ -1778,13 +1871,15 @@ $('fLoanE').addEventListener('submit',async function(e){e.preventDefault();var i
 /* ========== سایدبار و تب‌های هر بخش ========== */
 var GROUPS=[
   {id:'plan',n:'برنامه‌ریزی',i:'📅',tabs:['week','cal','rep','site','notes']},
-  {id:'acad',n:'دانش‌آموزان',i:'🎓',tabs:['stu','comm','abs','stats']},
+  {id:'acad',n:'آکادمی یاسان',i:'🎓',tabs:['stu','comm','abs','stats']},
   {id:'money',n:'مالی',i:'💰',tabs:['fin','loan','inv']},
   {id:'learn',n:'مسیر یادگیری',i:'📚',tabs:['learn']},
+  {id:'art',n:'مجله فرادرس',i:'📝',tabs:['art']},
+  {id:'ai',n:'هوش مصنوعی',i:'🤖',tabs:['ai']},
   {id:'web',n:'سایت شخصی',i:'🌐',tabs:['web']},
   {id:'an',n:'آمار سایت',i:'📊',tabs:['an']},
   {id:'bk',n:'گزارش و پشتیبان‌گیری',i:'🗂️',tabs:['rpt','bak']}];
-var TL={week:'برنامه هفتگی',cal:'برنامه روزانه',rep:'گزارش روزانه',site:'رزرو از سایت',notes:'یادداشت‌ها',stu:'دانش‌آموزان فعال',comm:'ارتباط با فراگیران',abs:'غیبت و کنسلی',stats:'آمار کلاس‌ها',fin:'مالی',loan:'وام و قسط',inv:'سرمایه‌گذاری',learn:'مسیر یادگیری',rpt:'گزارش‌ها',bak:'پشتیبان‌گیری',web:'ویرایش سایت',an:'آمار سایت'};
+var TL={week:'برنامه هفتگی',cal:'برنامه روزانه',rep:'گزارش روزانه',site:'رزرو از سایت',notes:'یادداشت‌ها',stu:'دانش‌آموزان فعال',comm:'ارتباط با فراگیران',abs:'غیبت و کنسلی',stats:'آمار کلاس‌ها',fin:'مالی',loan:'وام و قسط',inv:'سرمایه‌گذاری',learn:'مسیر یادگیری',art:'مجله فرادرس',ai:'هوش مصنوعی',rpt:'گزارش‌ها',bak:'پشتیبان‌گیری',web:'ویرایش سایت',an:'آمار سایت'};
 function groupOf(t){return GROUPS.filter(function(g){return g.tabs.indexOf(t)>-1})[0]||GROUPS[0]}
 function renderNav(t){var g=groupOf(t);try{localStorage.setItem('grp-'+g.id,t)}catch(e){}
   $('side').innerHTML=GROUPS.map(function(x){return '<button type="button" class="sbtn" data-g="'+x.id+'" aria-current="'+(x===g)+'"><span class="ico" aria-hidden="true">'+x.i+'</span><span>'+x.n+'</span></button>'}).join('');
@@ -1820,6 +1915,10 @@ async function buildReport(){var R=rpRange();if(!R||R[1]<R[0]){$('rpOut').innerH
   var ks=Object.keys(bs).sort(function(a,b){return bs[b]-bs[a]});
   h+=rpSec('💰 درآمد',rpKpi([[money(it),'جمع واریزی (تومان)'],[FD(inc2.length),'تعداد واریزی']])+rpTbl(['منبع','مبلغ (تومان)','سهم'],ks.map(function(k){return ['<span class="dotc" style="background:'+srcColor(k)+'"></span>'+esc(k),money(bs[k]),FD(Math.round(bs[k]*100/it))+'٪']})));
   csv('درآمد','جمع واریزی',it);ks.forEach(function(k){csv('درآمد',k,bs[k])});
+  // مقالات
+  var due=arts.filter(function(a){return a.deadline&&a.deadline>=A&&a.deadline<=B}),dd=due.filter(function(a){return a.status==='submitted'||a.status==='published'}).length,pub=arts.filter(function(a){return a.publish_date&&a.publish_date>=A&&a.publish_date<=B}).length,got=arts.filter(function(a){return a.paid&&a.paid_at&&a.paid_at>=A&&a.paid_at<=B}).reduce(function(s,a){return s+(+a.fee||0)},0),pend=arts.filter(function(a){return a.fee&&!a.paid&&(a.status==='submitted'||a.status==='published')}).reduce(function(s,a){return s+a.fee},0);
+  h+=rpSec('📝 مقالات فرادرس',rpKpi([[FD(due.length),'موعد تحویل در این بازه'],[FD(dd),'تحویل‌شده از آن‌ها'],[FD(pub),'منتشرشده'],[money(got),'حق‌التحریر دریافتی'],[money(pend),'دریافت‌نشده (هم‌اکنون)']]));
+  csv('مقالات','موعد در بازه',due.length);csv('مقالات','تحویل‌شده',dd);csv('مقالات','منتشرشده',pub);csv('مقالات','حق‌التحریر دریافتی',got);csv('مقالات','دریافت‌نشده',pend);
   // وام
   var ps=pay.reduce(function(s,p){return s+(+p.amount)},0),idn=0,ida=0,rem=0,od=0;
   loans.forEach(function(l){var c=loanCalc(l);rem+=c.remain;od+=c.overdue;c.sc.forEach(function(x){if(x.due){var di=iso(x.due);if(di>=A&&di<=B){idn++;ida+=x.amount}}})});
@@ -2004,11 +2103,7 @@ function akpi(v,l,d){return '<div class="kpi"><b>'+v+'</b><span>'+l+'</span>'+(d
 function ahb(rows,total){var mx=rows.length?Math.max.apply(null,rows.map(function(r){return r[1]})):1;return rows.map(function(r,i){return '<div class="hb"><span title="'+esc(r[0])+'">'+esc(r[0])+'</span><i style="width:'+Math.max(2,r[1]/mx*100)+'%;background:'+(r[2]||ANCOL[i%ANCOL.length])+'"></i><span>'+FD(r[1])+(total?' ('+FD(Math.round(r[1]*100/total))+'٪)':'')+'</span></div>'}).join('')||'<p class="hint">داده‌ای نیست.</p>'}
 function acard(t,b,h){return '<div class="card"><h2 style="font-size:18px">'+t+'</h2>'+(h?'<p class="hint">'+h+'</p>':'')+b+'</div>'}
 function acnt(arr,fn){var o={};arr.forEach(function(x){var k=fn(x);if(k==null||k==='')return;o[k]=(o[k]||0)+1});return Object.keys(o).map(function(k){return [k,o[k]]}).sort(function(a,b){return b[1]-a[1]})}
-var jfl=new Intl.DateTimeFormat('en-u-ca-persian-nu-latn',{month:'numeric',day:'numeric'}),jdf=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'}),jdl=new Intl.DateTimeFormat('en-u-ca-persian-nu-latn',{year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
-function jdt(ts){return jdf.format(new Date(ts))}
-function jpl(d){var o={};jfl.formatToParts(d).forEach(function(x){if(x.type==='month'||x.type==='day')o[x.type]=+x.value});return o}
-function lday(d){return new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))}
-function jdtl(ts){var o={};jdl.formatToParts(new Date(ts)).forEach(function(x){if(x.type!=='literal')o[x.type]=x.value});return o.year+'/'+o.month+'/'+o.day+' '+o.hour+':'+o.minute}
+var jfl=new Intl.DateTimeFormat('en-u-ca-persian-nu-latn',{month:'numeric',day:'numeric'});
 function jshort(d){var o={};jfl.formatToParts(d).forEach(function(x){if(x.type==='month'||x.type==='day')o[x.type]=+x.value});return FD(o.day)+' '+JM[o.month-1]}
 async function loadAn(){await anLoadCfg();await anLoadGoals();await anLoadData();anRender();
   clearInterval(anTimer);anTimer=setInterval(function(){if(!$('t-an').hidden&&anView==='ev'&&!document.hidden)anLoadData().then(anRender)},30000)}
@@ -2019,7 +2114,7 @@ async function anLoadData(){var r=anRange(),len=r.b-r.a;$('anInfo').textContent=
     var key=r.a.getTime()+'-'+r.b.getTime();if(anView==='ov'&&anPrevKey!==key){anPrev=await anFetch(new Date(r.a-len),r.a,50000);anPrevKey=key}
     if(anView==='gl'){var p=jp(today()),s=addd(today(),-(p.day-1));anMonth=await anFetch(new Date(s.getUTCFullYear(),s.getUTCMonth(),s.getUTCDate()),r.b,50000)}}
   catch(e){anEv=[];if(e.message!=='auth')$('warn15').hidden=false}
-  {var rg=anRange();$('anInfo').textContent='از '+jlabel(lday(rg.a))+' تا '+jlabel(lday(new Date(rg.b-864e5)))+' — '+FD(anEv.length)+' رویداد'+(anEv.length>=50000?' (سقف نمایش)':'')}}
+  $('anInfo').textContent=FD(anEv.length)+' رویداد'+(anEv.length>=50000?' (سقف نمایش)':'')}
 function anRender(){var f={ov:anOv,bh:anBh,gl:anGl,ev:anEvv}[anView];$('anBody').innerHTML='';f()}
 $('anViews').addEventListener('click',async function(e){var b=e.target.closest('button');if(!b)return;anView=b.dataset.v;document.querySelectorAll('#anViews button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});await anLoadData();anRender()});
 $('anDays').onchange=async function(){anPrevKey='';await anLoadData();anRender()};
@@ -2029,7 +2124,7 @@ function anOv(){var ses=anSes(anEv),m=anMet(ses),pm=anMet(anSes(anPrev)),h='',r=
   for(var i=0;i<n;i++)B.push({a:new Date(r.a.getFullYear(),r.a.getMonth(),r.a.getDate()+i*step),v:{},s:0});
   ses.forEach(function(s){var t=new Date(s.t),i=Math.floor((new Date(t.getFullYear(),t.getMonth(),t.getDate())-r.a)/864e5/step);if(i>=0&&i<n){B[i].s++;B[i].v[s.vid]=1}});
   h+='<div class="kpis">'+akpi(FD(m.visitors),'بازدیدکننده',dlt(m.visitors,pm.visitors))+akpi(FD(m.sessions),'نشست (بازدید)',dlt(m.sessions,pm.sessions))+akpi(FD(m.pv),'بازدید صفحه',dlt(m.pv,pm.pv))+akpi(mmss(m.avg),'میانگین ماندگاری')+akpi(FD(Math.round(m.bounce))+'٪','نرخ پرش')+akpi(FD(+m.conv.toFixed(1))+'٪','نرخ تبدیل (رزرو)',FD(m.convN)+' درخواست')+akpi(FD(m.returning),'بازدیدکننده بازگشتی')+'</div>';
-  h+=acard('روند بازدید','<div class="chart">'+bars(B.map(function(x,i){var c=jpl(x.a),pv=i?jpl(B[i-1].a):null;return FD(c.day)+'|'+((!pv||pv.month!==c.month)?JM[c.month-1]:'')}),[{n:'بازدیدکننده',c:'var(--accent)',v:B.map(function(x){return Object.keys(x.v).length})},{n:'نشست',c:'var(--muted)',v:B.map(function(x){return x.s})}],1,' نفر')+'</div>',step>1?'هر ستون یک هفته':'هر ستون یک روز');
+  h+=acard('روند بازدید','<div class="chart">'+bars(B.map(function(x){return jshort(x.a)}),[{n:'بازدیدکننده',c:'var(--accent)',v:B.map(function(x){return Object.keys(x.v).length})},{n:'نشست',c:'var(--muted)',v:B.map(function(x){return x.s})}],1,' نفر')+'</div>',step>1?'هر ستون یک هفته':'هر ستون یک روز');
   var tot=ses.length,src=acnt(ses,function(s){return s.src}).slice(0,8);
   h+='<div class="g2">'+acard('منبع بازدید',ahb(src,tot),'بازدیدکننده‌ها از کجا آمده‌اند')+acard('دستگاه',ahb(acnt(ses,function(s){return ANDEV[s.device]||s.device}),tot))+'</div>';
   h+='<div class="g2">'+acard('مرورگر',ahb(acnt(ses,function(s){return s.browser}).slice(0,6),tot))+acard('سیستم‌عامل',ahb(acnt(ses,function(s){return s.os}).slice(0,6),tot))+acard('زبان مرورگر',ahb(acnt(ses,function(s){return s.lang}).slice(0,5),tot))+'</div>';
@@ -2077,54 +2172,28 @@ $('fGoal').addEventListener('submit',async function(e){e.preventDefault();var id
 function anEvv(){var now=Date.now(),act={};anEv.forEach(function(e){if(now-new Date(e.ts).getTime()<5*60000)act[e.sid]=1});var last=anEv.slice(-80).reverse(),own=false;try{own=localStorage.getItem('yp-owner')==='1'}catch(e){}
   var tcol={pv:'#2b7de0',section:'#8a4fd8',click:'#e07b2b',goal:'#1f9461',leave:'#6b7a80'},tn={pv:'بازدید',section:'بخش',click:'کلیک',goal:'هدف',leave:'خروج'};
   var h=acard('همین الان','<div class="kpis">'+akpi(FD(Object.keys(act).length),'بازدیدکننده فعال (۵ دقیقه اخیر)')+akpi(FD(anEv.length),'رویداد در این بازه')+'</div>','این بخش هر ۳۰ ثانیه خودکار تازه می‌شود.');
-  h+=acard('آخرین رویدادها','<div class="tbl num" style="max-height:48vh;overflow:auto"><table style="min-width:640px"><thead><tr><th style="text-align:right">زمان</th><th>نوع</th><th style="text-align:right">مورد</th><th>منبع</th><th>دستگاه</th></tr></thead><tbody>'+(last.map(function(e){return '<tr><td style="text-align:right;white-space:nowrap">'+jdt(e.ts)+'</td><td><span class="stat" style="background:'+tcol[e.type]+'">'+tn[e.type]+'</span></td><td style="text-align:right">'+esc((ANN[e.name]||e.name)+(e.label?' — '+e.label:''))+'</td><td>'+esc(srcOf(e))+'</td><td>'+esc(ANDEV[e.device]||e.device)+'</td></tr>'}).join('')||'<tr><td colspan="5" style="text-align:center;color:var(--muted)">رویدادی نیست.</td></tr>')+'</tbody></table></div><div class="btns" style="margin-top:8px"><button class="btn ghost" id="anCsv" type="button">دانلود CSV رویدادها</button></div>');
+  h+=acard('آخرین رویدادها','<div class="tbl num" style="max-height:48vh;overflow:auto"><table style="min-width:640px"><thead><tr><th style="text-align:right">زمان</th><th>نوع</th><th style="text-align:right">مورد</th><th>منبع</th><th>دستگاه</th></tr></thead><tbody>'+(last.map(function(e){return '<tr><td style="text-align:right;white-space:nowrap">'+new Date(e.ts).toLocaleString('fa-IR')+'</td><td><span class="stat" style="background:'+tcol[e.type]+'">'+tn[e.type]+'</span></td><td style="text-align:right">'+esc((ANN[e.name]||e.name)+(e.label?' — '+e.label:''))+'</td><td>'+esc(srcOf(e))+'</td><td>'+esc(ANDEV[e.device]||e.device)+'</td></tr>'}).join('')||'<tr><td colspan="5" style="text-align:center;color:var(--muted)">رویدادی نیست.</td></tr>')+'</tbody></table></div><div class="btns" style="margin-top:8px"><button class="btn ghost" id="anCsv" type="button">دانلود CSV رویدادها</button></div>');
   h+=acard('تنظیمات ردیابی','<div style="display:grid;gap:8px"><label class="chk"><input type="checkbox" id="anOn"'+(anCfg.on?' checked':'')+'> ثبت آمار بازدید روشن باشد</label><label class="chk"><input type="checkbox" id="anDnt"'+(anCfg.dnt?' checked':'')+'> اگر مرورگر بازدیدکننده «ردیابی نکن (DNT)» را فعال کرده بود، ثبت نشود</label><label class="chk"><input type="checkbox" id="anNotice"'+(anCfg.notice?' checked':'')+'> یک جمله کوتاه درباره ثبت ناشناس آمار پایین سایت نمایش داده شود</label><label class="chk"><input type="checkbox" id="anOwn"'+(own?' checked':'')+'> بازدیدهای من از این دستگاه حساب نشود</label>'+
     '<div class="btns"><button class="btn" id="anSaveCfg" type="button">ذخیره تنظیمات</button></div></div><p class="hint" style="margin:10px 0 4px">ثبت آمار بدون کوکی است؛ هر بازدیدکننده فقط یک شناسه تصادفی ناشناس در مرورگرش دارد و هیچ اطلاعات شخصی (نام، IP، ایمیل) ذخیره نمی‌شود. تنظیمات روشن/خاموش بودن بعد از ذخیره، روی بازدیدهای بعدی اثر می‌گذارد.</p>'+
     '<div class="bar"><select id="anKeep" style="width:auto"><option value="90">قدیمی‌تر از ۹۰ روز</option><option value="180">قدیمی‌تر از ۱۸۰ روز</option><option value="365">قدیمی‌تر از یک سال</option></select><button class="btn red" id="anPurge" type="button">حذف رویدادهای قدیمی</button></div>');
   $('anBody').innerHTML=h;$('anOwn').onchange=function(){try{localStorage.setItem('yp-owner',this.checked?'1':'0')}catch(e){}toast(this.checked?'بازدیدهای این دستگاه حساب نمی‌شود':'بازدیدهای این دستگاه هم حساب می‌شود')}}
 async function anSaveCfg(){var c={on:$('anOn').checked,dnt:$('anDnt').checked,notice:$('anNotice').checked};
   try{await rest('site_content',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify([{key:'analytics_cfg',value:c,updated_at:new Date().toISOString()}])});anCfg=c;toast('تنظیمات ذخیره شد')}catch(e){toast('ذخیره نشد؛ آیا supabase-admin14.sql و admin15 اجرا شده‌اند؟',1)}}
-function anCsv(){var L=['time,jalali,session,visitor,type,name,label,source,device,browser,os,lang,duration,scroll'].concat(anEv.map(function(e){return [e.ts,jdtl(e.ts),e.sid,e.vid,e.type,e.name,e.label,srcOf(e),e.device,e.browser,e.os,e.lang,e.dur,e.scroll].map(function(c){return '"'+String(c==null?'':c).replace(/"/g,'""')+'"'}).join(',')}));dlBlob('\ufeff'+L.join('\n'),'text/csv;charset=utf-8','site-events-'+iso(today())+'.csv')}
+function anCsv(){var L=['time,session,visitor,type,name,label,source,device,browser,os,lang,duration,scroll'].concat(anEv.map(function(e){return [e.ts,e.sid,e.vid,e.type,e.name,e.label,srcOf(e),e.device,e.browser,e.os,e.lang,e.dur,e.scroll].map(function(c){return '"'+String(c==null?'':c).replace(/"/g,'""')+'"'}).join(',')}));dlBlob('\ufeff'+L.join('\n'),'text/csv;charset=utf-8','site-events-'+iso(today())+'.csv')}
 async function anPurge(){var d=+$('anKeep').value;if(!confirm('رویدادهای قدیمی‌تر از '+FD(d)+' روز برای همیشه حذف شود؟ (پیشنهاد: قبلش از «دانلود CSV» یا بخش پشتیبان‌گیری نسخه بگیرید.)'))return;
   try{await del('analytics_events','ts=lt.'+new Date(Date.now()-d*864e5).toISOString());toast('رویدادهای قدیمی حذف شد');await anLoadData();anRender()}catch(e){toast('حذف نشد',1)}}
 
 /* ---------- تب‌ها و شروع ---------- */
 function showTab(t){if(sessionStorage.getItem('tab')==='rep'&&t!=='rep')flushReport();sessionStorage.setItem('tab',t);renderNav(t);
   document.querySelectorAll('#tabs button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)});
-  ['week','cal','rep','stu','comm','abs','stats','fin','loan','inv','learn','notes','site','rpt','bak','web','an'].forEach(function(x){$('t-'+x).hidden=x!==t});
-  if(t==='stats'){loadEntry();report()}if(t==='site'&&!siteLoaded)loadSite();if(t==='cal')loadCal();if(t==='fin')loadFin();if(t==='inv')loadInv();if(t==='loan')loadLoans();if(t==='rpt')loadRpt();if(t==='bak')loadBak();if(t==='web')loadWeb();if(t==='an')loadAn();if(t==='notes')loadNotes();if(t==='comm'){drawComm();loadSmsLog()}if(t==='abs'){abFill();loadAbs()}if(t==='rep')loadReport();if(t==='learn')loadLearn();if(t==='art')loadArticles()}
+  ['week','cal','rep','stu','comm','abs','stats','fin','loan','inv','learn','art','notes','ai','site','rpt','bak','web','an'].forEach(function(x){$('t-'+x).hidden=x!==t});
+  if(t==='stats'){loadEntry();report()}if(t==='site'&&!siteLoaded)loadSite();if(t==='cal')loadCal();if(t==='fin')loadFin();if(t==='inv')loadInv();if(t==='loan')loadLoans();if(t==='rpt')loadRpt();if(t==='bak')loadBak();if(t==='web')loadWeb();if(t==='an')loadAn();if(t==='notes')loadNotes();if(t==='ai')fillAiStu();if(t==='comm'){drawComm();loadSmsLog()}if(t==='abs'){abFill();loadAbs()}if(t==='rep')loadReport();if(t==='learn')loadLearn();if(t==='art')loadArticles()}
 $('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)showTab(b.dataset.t)});
-function startApp(){
+function enter(){showApp(true);
   $('aTerm').innerHTML=opts(TOPICS.map(function(t){return [t,t]}));
   jsel('eDate',today());jsel('rDate',today());buildEntry();
   if(window.matchMedia('(max-width:700px)').matches)view=String(wd(today()));
-  loadCore();loadPrefsRemote();initModules();loadNotes();try{if(localStorage.getItem('yp-owner')===null)localStorage.setItem('yp-owner','1')}catch(e){}loadLoans();bkCheck();loadFontRemote();loadAvatar();showTab(sessionStorage.getItem('tab')||'week')}
-var licOk=false;
-function licGate(show,title,msg,badHidden){$('shellWrap').hidden=!!show;$('licenseGate').hidden=!show;if(show){$('lgTitle').textContent=title;$('lgMsg').textContent=msg||''}}
-function licBadge(days){var b=$('licBadge');if(days==null){b.hidden=true;return}b.hidden=false;b.textContent=(days<=7?'⏳ ':'')+FD(days)+' روز تا پایان اعتبار';b.style.color=days<=7?'var(--badink)':''}
-async function doActivate(key){$('lgErr').textContent='';$('lgGo').disabled=true;
-  var sid='';try{sid=localStorage.getItem('yp-site-id')||''}catch(e){}if(!sid){sid='site-'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);try{localStorage.setItem('yp-site-id',sid)}catch(e){}}
-  try{var r=await fetch(C.url+'/functions/v1/license-check',{method:'POST',headers:{apikey:C.key,Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify({license_key:key,site_id:sid,site_label:location.hostname})});
-    var j=await r.json().catch(function(){return {}});
-    if(!r.ok||!j.ok){$('lgErr').textContent=licMsg(j.reason)||'بررسی ممکن نشد؛ دوباره تلاش کنید.';$('lgGo').disabled=false;return false}
-    if(!j.valid){licGate(true,'اعتبار پنل به پایان رسیده','کلید واردشده نامعتبر یا منقضی است.');$('lgGo').disabled=false;return false}
-    licOk=true;licGate(false);licBadge(j.days_left);$('lgGo').disabled=false;return true}
-  catch(e){$('lgErr').textContent='اتصال به سرور فعال‌سازی ممکن نشد. اینترنت را بررسی کنید.';$('lgGo').disabled=false;return false}}
-function licMsg(r){return {invalid_key:'این کلید پیدا نشد.',revoked:'این کلید باطل شده است.',site_limit:'این کلید روی حداکثر تعداد سایت مجاز فعال شده است.',missing_fields:'کلید را کامل وارد کنید.',server_not_configured:'سرور فعال‌سازی به‌درستی تنظیم نشده است.'}[r]||''}
-async function checkLicenseGate(){
-  var rowErr=null,row=null;
-  try{var r=await rest('license_status?select=*&id=eq.1');row=r&&r[0]}catch(e){rowErr=e}
-  if(rowErr){licGate(true,'فعال‌سازی لازم است','برای استفاده از پنل، فایل supabase.sql را در Supabase اجرا کنید (یک‌بار، در زمان نصب) و سپس کلید فعال‌سازی را اینجا وارد کنید.');return false}
-  if(!row||!row.valid||!row.expires_at||new Date(row.expires_at)<=new Date()){
-    var ok=false;try{var kr=await rest('settings?select=value&key=eq.license');var savedKey=kr&&kr[0]&&kr[0].value&&kr[0].value.key;if(savedKey){$('lgKey').value=savedKey;ok=await doActivate(savedKey)}}catch(e){}
-    if(!ok){licGate(true,row&&row.expires_at?'اعتبار پنل به پایان رسیده':'فعال‌سازی لازم است','کلید فعال‌سازی را وارد کنید تا پنل فعال شود.');return false}
-    return true}
-  licOk=true;licGate(false);licBadge(row.days_left!=null?row.days_left:Math.ceil((new Date(row.expires_at)-new Date())/864e5));return true}
-$('lgGo').onclick=async function(){var k=$('lgKey').value.trim();if(!k){$('lgErr').textContent='کلید را وارد کنید.';return}
-  try{await rest('settings',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify([{key:'license',value:{key:k}}])})}catch(e){}
-  var ok=await doActivate(k);if(ok)startApp()};
-$('lgRetry').onclick=async function(){if(await checkLicenseGate())startApp()};
-function enter(){showApp(true);licGate(false);checkLicenseGate().then(function(ok){if(ok)startApp()})}
+  loadCore();loadPrefsRemote();initModules();loadNotes();loadArticles();try{if(localStorage.getItem('yp-owner')===null)localStorage.setItem('yp-owner','1')}catch(e){}loadLoans();bkCheck();loadFontRemote();loadAvatar();showTab(sessionStorage.getItem('tab')||'week')}
 if(!C||!C.key||C.key.indexOf('PASTE')===0){$('lerr').textContent='فایل config.js هنوز تنظیم نشده است.'}
 else if(tok)enter();
 </script></body></html>
